@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>日本の音楽の潮流マップ</title>
+<meta name="claude:search" content="日本のポピュラー音楽の流れを、左から右への年代と12の潮流で描いた地図。影響関係の一本一本が細い糸の束になって流れ、フォークから歌謡曲、パンク、メロコア、ヒップホップ、V系、ボカロまで約250組。アーティストを押すと、影響の糸と根拠、音のジャンルが近い組、代表曲のYouTubeが出る。音楽の系譜図、相関図、ファミリーツリー。余白の広い紙面に、色の糸と縦書きの明朝体。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f1,#0d1420);--ink:light-dark(#10151c,#eef2f6);--sub:light-dark(#515a65,#a3afbd);--line:light-dark(#c9ced3,#2b3646);--min:"Shippori Mincho B1","Yu Mincho",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Zen Kaku Gothic New","Yu Gothic UI",sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 400px;overflow:hidden}
+::selection{background:var(--ink);color:var(--bg)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:18px 24px 8px}
+h1{font:500 25px/1.2 var(--min);margin:0 auto 0 0;letter-spacing:.02em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header button{height:44px;min-width:36px;color:var(--sub);display:inline-flex;align-items:center;justify-content:center}
+header button:hover,header button[aria-pressed=true]{color:var(--ink)}
+header button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header svg,.f svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.f{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--sub);color:var(--sub)}
+.f:focus-within{border-color:var(--ink);color:var(--ink)}
+input{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;outline:0;height:40px;width:170px}
+input::placeholder{color:var(--sub);opacity:1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+#map{overflow:auto;position:relative;overscroll-behavior:contain;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline-offset:-3px}
+#map.drag{cursor:grabbing;user-select:none}
+#size{position:relative}#cv{position:absolute;left:0;top:0;transform-origin:0 0}
+#cv svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+path{fill:none}
+.t0{transition:opacity .35s}.on #e0{opacity:.17}.on #amb{opacity:.45}
+.yr{position:absolute;font:500 calc(15px*var(--k))/1 var(--min);color:var(--sub);z-index:4;font-variant-numeric:tabular-nums;transform:translateX(-50%);padding:3px 6px;background:var(--bg)}
+.tiny .lane,.yr[hidden]{display:none}.far .lane{z-index:3;background:var(--bg);padding:4px 8px 4px 0;margin-top:-4px}.far .n{z-index:2}
+.band{position:absolute;left:0;z-index:4;background:var(--bg);pointer-events:none}
+.lane{position:absolute;z-index:3;white-space:nowrap;font-size:calc(13px*var(--k));font-weight:500;line-height:1;color:var(--sub);padding:8px 10px 8px 0;margin-top:-8px;text-shadow:0 0 4px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg)}
+.lane::before{content:"";display:inline-block;width:1.7em;height:3px;background:var(--c);vertical-align:.27em;margin-right:.6em}
+.lane:hover,.lane.s{color:var(--ink)}
+.n{position:absolute;z-index:2;white-space:nowrap;line-height:1.15;font-weight:500;padding:5px 6px 5px 13px;transform:translateY(-50%);transform-origin:0 50%;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 7px var(--bg);transition:opacity .35s}
+.n::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--c)}
+.n:hover{z-index:6}
+.on .n{opacity:.2}.on .n.k,.on .n:hover{opacity:1}.on .n.k{z-index:5;font-weight:700}
+.n.s{font-size:calc(30px*var(--k))!important;font-weight:700}
+.n.s::before{width:16px;height:16px;margin:-8px 0 0 -8px}
+.far .n:not(.k):not(.b):not(.g) span,.far.on .n:not(.k):not(.g) span{visibility:hidden}
+.far .n:hover span{visibility:visible!important}
+.far .n.g{font-size:calc(12.5px*var(--k))!important}.far .n.k{font-size:calc(14.5px*var(--k))!important}.far .n.k.s{font-size:calc(22px*var(--k))!important}
+aside{grid-row:1/3;grid-column:2;overflow:auto;padding:26px 28px 60px 30px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;min-height:290px;margin-bottom:26px}
+.top h2{writing-mode:vertical-rl;font:700 var(--fs,56px)/1.12 var(--min);margin:0;letter-spacing:.04em;max-height:430px;font-feature-settings:"vpal"}
+.top>div{align-self:end}
+.top p{margin:0 0 10px}.lead{font-size:16px}
+.tg{display:flex;flex-wrap:wrap;gap:0 16px;margin:2px 0 6px}.tg button{min-height:40px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:var(--sub)}.tg button:hover{color:var(--ink)}.song{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 10px;padding:0 16px 0 13px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-size:15px;font-weight:700;border-radius:3px;line-height:1.4}.song svg{flex:none;width:14px;height:14px;fill:currentColor}
+.on .n.g{opacity:.92}.n.g::before{background:var(--bg);box-shadow:inset 0 0 0 2px var(--c)}
+.sub{color:var(--sub);font-size:14px}
+aside>h2{font:700 34px/1.3 var(--min);margin:0 0 14px}
+h3{font:700 19px/1.4 var(--min);margin:34px 0 6px}
+.e{padding:12px 0 10px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}
+.e>svg{width:44px;height:22px;margin-top:5px;stroke:var(--c);stroke-width:1.5;stroke-linecap:round}
+.e button{font-weight:700;font-size:17px;line-height:1.5;text-align:left;min-height:30px}
+.e button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.e p{margin:0 0 2px}
+a{color:var(--sub);font-size:13.5px;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:4px 14px 4px 0}a:hover{color:var(--ink)}
+.lead a,.go a{color:var(--ink);font-size:15px}
+@keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.r{stroke-dasharray:1;animation:run 1.1s cubic-bezier(.16,1,.3,1) both}
+@media(prefers-reduced-motion:reduce){.r{animation:none}*{transition:none!important}}
+@media(max-width:1240px){header{gap:0 16px}h1{width:calc(100% - 76px);order:-2}#how{order:-1}.f{flex:1 1 130px;margin-right:auto;max-width:320px}.f input{width:100%}}
+@media(max-width:480px){.f{flex-basis:100%!important;max-width:none!important}}
+@media(max-width:900px){body{grid-template:auto minmax(0,1fr) 44%/minmax(0,1fr)}header{padding:10px 16px 4px;gap:0 12px}h1{width:calc(100% - 70px);font-size:21px}#how{order:-1}h1{order:-2}aside>h2{font-size:27px}.f{flex:1 1 130px}.f input{width:100%}aside{grid-area:3/1;padding:18px 18px 40px;border-top:1px solid var(--line)}.top{min-height:0;display:flex;flex-direction:column-reverse;align-items:flex-start;margin-bottom:8px}.top>div{align-self:auto}.top h2{writing-mode:horizontal-tb;font-size:32px;margin-bottom:8px}h3{margin-top:22px}}
+</style></head><body>
+<header><h1>日本の音楽の潮流マップ</h1>
+<label class="f" for="q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" list="names" placeholder="名前で探す" autocomplete="off" aria-label="アーティストを名前で探す"></label><datalist id="names"></datalist>
+<button id="snd">音で見る</button><button id="deep" aria-pressed="false">源流まで</button><button id="all">全体</button>
+<button id="out" aria-label="縮小"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button id="in" aria-label="拡大"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button><button id="how">読み方</button></header>
+<main id="map" tabindex="0" aria-label="潮流の地図"><div id="size"><div id="cv"></div></div></main>
+<aside id="side" aria-live="polite"></aside>
+<script>{
+// 潮流：[id, 名前, 色, 列数, 解説]
+const L=[
+['folk','フォーク・歌もの','#e07b00',1,'自分の言葉で歌う文化の出発点。60年代末の弾き語りから始まり、「日本語でどう歌うか」という問いを後のロックへ渡しました。'],
+['kayo','歌謡曲・アイドル','#4b56c9',1,'テレビとともに育った、作り手と歌い手が分かれる歌の文化。ロックやR&Bの作り手も、ここへ曲を渡して大衆へ届きました。'],
+['pop','ポップス・J-POP','#d7263d',2,'はっぴいえんど周辺の作り手がスタジオと歌謡の世界へ広がり、90年代に巨大な市場になります。歌の強さを軸に、ほかの流れを吸い込む場所です。'],
+['groove','シティポップ・R&B','#0097a7',1,'ソウルやファンクを日本語に着地させる流れ。70年代の都会的なポップスと、2010年代のSuchmos以降が響き合います。'],
+['shibuya','渋谷系・スカ','#b5532a',1,'過去のレコードを聴き込み、引用と編集で新しい曲を作る90年代の感覚。スカやソウルを愛する人たちとも隣り合います。'],
+['hip','ヒップホップ・ラップ','#1a72e8',1,'80年代の実験から始まり、90年代に韻の型ができました。ミクスチャーやポップスに混ざり、今は単独で大会場を埋めます。'],
+['elec','電子音楽・テクノポップ','#8a2f62',1,'YMOを大きな起点に、テクノ、エレクトロニカ、踊れるポップスへ枝分かれした流れです。'],
+['net','ボカロ・ネット発','#12a150',1,'2000年代末のニコニコ動画から生まれた作り手の流れ。高速で言葉の多い曲作りが、2010年代末のヒットの中心に入りました。'],
+['alt','ギターロック・オルタナ','#c03fb0',3,'90年代の福岡・札幌・京都・青森などから出たバンドが、2000年代のロックの土台になりました。ナンバーガール、くるり、スーパーカーが大きな分岐点です。'],
+['melo','メロコア・ラウド','#8f7a00',1,'Hi-STANDARDが独立レーベルで道を開いたメロディックパンクと、Dragon AshやRIZEらのミクスチャー、その先のラウドロック。フェスの文化も育てました。'],
+['punk','パンク・ロックンロール','#7a3fd0',1,'荒い音と直接的な言葉の流れ。THE BLUE HEARTSは、ジャンルを超えて「バンドを始めるきっかけ」になりました。'],
+['v','ビートロック・V系・メタル','#e8559a',1,'BOØWYのビート、X JAPANの激しさ、DEAD ENDの暗い美しさが合流した流れ。影響は見た目の違うギターロックにも及びます。']];
+// 組：[id, 名前, 活動開始の年, 潮流, ひとこと, ウィキペディアの記事名]
+const N=[
+['takada','高田渡',1968,'folk','日常の言葉と詩をフォークに乗せた歌い手。'],
+['okaba','岡林信康',1968,'folk','初期フォークを代表する一人。はっぴいえんどを従えてロックへも進みました。'],
+['takuro','吉田拓郎',1970,'folk','字余りの語り口で、フォークを広い聴き手へ開きました。'],
+['tomobe','友部正人',1972,'folk','詩人のような言葉で歌うフォーク歌手。'],
+['miyuki','中島みゆき',1975,'folk','物語の濃い歌詞で長く歌い続けるシンガーソングライター。'],
+['jacks','ジャックス',1965,'alt','暗く内省的な日本語ロックの先駆け。解散後に再評価されました。','ジャックス (バンド)'],
+['happy','はっぴいえんど',1969,'alt','日本語をロックに乗せる方法を探った4人組。メンバー全員が後の音楽を動かしました。'],
+['ohtaki','大瀧詠一',1969,'pop','はっぴいえんど出身。アメリカン・ポップスを研究し尽くした作り手。'],
+['hosono','細野晴臣',1969,'elec','はっぴいえんどからYMOへ。日本の音楽の交差点のような人。'],
+['yuming','松任谷由実',1971,'pop','荒井由実としてデビュー。都会的なポップスの基準を作りました。'],
+['rc','RCサクセション',1968,'punk','忌野清志郎のバンド。フォークからソウルフルなロックへ変わりました。'],
+['sugar','シュガー・ベイブ',1973,'groove','山下達郎や大貫妙子がいたバンド。シティポップの原点の一つ。'],
+['yano','矢野顕子',1974,'pop','ジャズも民謡も自分の歌にしてしまうピアノ弾き語り。'],
+['tatsuro','山下達郎',1976,'groove','ソウルとコーラスを突き詰めた、シティポップの代表格。'],
+['southern','サザンオールスターズ',1975,'pop','桑田佳祐の歌い方と、洋楽と歌謡曲の混ぜ方で時代を変えました。'],
+['ymo','YMO',1978,'elec','細野晴臣、坂本龍一、高橋幸宏。コンピューターと生演奏で世界へ出ました。','イエロー・マジック・オーケストラ'],
+['hirasawa','平沢進／P-MODEL',1979,'elec','テクノポップから独自の世界へ進み、ネット世代にも深く届きました。','平沢進'],
+['inu','INU（町田康）',1979,'punk','町田町蔵（後の作家・町田康）の関西パンクバンド。','INU'],
+['stalin','ザ・スターリン',1980,'punk','遠藤ミチロウの過激なパンクバンド。'],
+['boowy','BOØWY',1981,'v','氷室京介と布袋寅泰。80年代後半のバンドブームの起点。'],
+['elekashi','エレファントカシマシ',1981,'alt','宮本浩次の歌を軸に、長く続くロックバンド。'],
+['derlanger',"D'ERLANGER",1983,'v','後のV系に影を落とした、妖しさのあるロックバンド。'],
+['deadend','DEAD END',1984,'v','MORRIEの歌とYOUのギター。V系の多くが影響を語る源流。','DEAD END (バンド)'],
+['pizz','ピチカート・ファイヴ',1984,'shibuya','小西康陽らのポップ・ユニット。渋谷系の象徴の一つ。'],
+['bluehearts','THE BLUE HEARTS',1985,'punk','まっすぐな言葉のパンクで、世代を超えてバンドを始めさせました。'],
+['buck','BUCK-TICK',1985,'v','ニュー・ウェイヴと電子音を取り込み続けたロックバンド。'],
+['x','X JAPAN',1982,'v','速さと激しさにクラシックの美しさを重ねたバンド。'],
+['unicorn','ユニコーン／奥田民生',1986,'pop','何でもありの遊び心と、力の抜けた歌。後のバンドに広く効いています。','UNICORN'],
+['butchers','bloodthirsty butchers',1986,'alt','札幌発。轟音と叙情を重ねたオルタナの重要バンド。','Bloodthirsty butchers'],
+['flip','フリッパーズ・ギター',1987,'shibuya','小山田圭吾と小沢健二。引用のうまさで渋谷系の扉を開きました。'],
+['fish','フィッシュマンズ',1987,'groove','レゲエとダブから、浮遊する独自の音へたどり着いたバンド。'],
+['spitz','スピッツ',1987,'pop','パンクから出発し、柔らかい音と不思議な詞へ。','スピッツ (バンド)'],
+['eastern','eastern youth',1988,'alt','札幌発。文語に近い日本語を叫ぶ、日本語ロックの転換点。','Eastern youth'],
+['scha','スチャダラパー',1988,'hip','日常の笑いをラップにした、日本語ヒップホップの先駆者。'],
+['glay','GLAY',1988,'v','函館発。ビートロックを大きな歌にしました。'],
+['mrchildren','Mr.Children',1989,'pop','桜井和寿の歌と言葉で、90年代以降のJ-POPの中心に。'],
+['lunasea','LUNA SEA',1989,'v','5人の個性がぶつかる音で、V系の形を決定づけました。'],
+['denki','電気グルーヴ',1989,'elec','石野卓球とピエール瀧。テクノを日本の表舞台へ運びました。'],
+['pillows','the pillows',1989,'alt','オルタナの音とひねくれた優しさ。2025年に活動を終えました。','The pillows'],
+['yura','ゆらゆら帝国',1989,'alt','坂本慎太郎のサイケデリックなロックバンド。'],
+['yemon','THE YELLOW MONKEY',1988,'v','グラムロックと歌謡の色気を混ぜたバンド。'],
+['rhymester','RHYMESTER',1989,'hip','日本語ラップを長く引っ張ってきたグループ。'],
+['bjc','BLANKEY JET CITY',1990,'punk','浅井健一の詞とギター、3人の鋭い音。'],
+['larc',"L'Arc〜en〜Ciel",1991,'v','ニュー・ウェイヴの耽美さと大きなメロディ。'],
+['tmge','THEE MICHELLE GUN ELEPHANT',1991,'punk','黒いスーツとガレージロック。90年代後半の熱狂。'],
+['kuroyume','黒夢',1991,'v','清春と人時を中心に、V系からパンクへ変わっていきました。'],
+['judy','JUDY AND MARY',1992,'pop','パンクの勢いとポップな歌。'],
+['sunny','サニーデイ・サービス',1992,'shibuya','70年代の日本語ロックを90年代の感覚で鳴らしました。'],
+['cornelius','Cornelius',1993,'shibuya','小山田圭吾のソロ。音の配置そのものを作品にします。','小山田圭吾'],
+['ozaken','小沢健二',1993,'shibuya','フリッパーズ・ギター解散後、街と恋を高揚する言葉で歌いました。'],
+['sbd','SUPER BUTTER DOG',1994,'groove','永積タカシ（ハナレグミ）らのファンクバンド。'],
+['harakami','レイ・ハラカミ',1995,'elec','柔らかくにじむ電子音の作り手。'],
+['numbergirl','ナンバーガール',1995,'alt','福岡発、向井秀徳のバンド。2000年代以降のロックの巨大な分岐点。'],
+['supercar','スーパーカー',1995,'alt','青森発。轟音ギターからダンスミュージックへ進みました。','-'],
+['quruli','くるり',1996,'alt','京都発。ロックを軸に、作品ごとに音楽の地図を広げるバンド。'],
+['bump','BUMP OF CHICKEN',1996,'alt','物語のような詞で、2000年代以降の作り手を大勢生みました。'],
+['ajikan','ASIAN KUNG-FU GENERATION',1996,'alt','90年代のオルタナを、次の世代の標準語にしたバンド。'],
+['ringo','椎名林檎',1998,'pop','歌謡、ジャズ、ロックを一人の美学で束ねます。'],
+['hikaru','宇多田ヒカル',1998,'pop','R&Bの感覚を日本語の歌に根づかせました。'],
+['perfume','Perfume／中田ヤスタカ',2000,'elec','中田ヤスタカの電子音と3人のダンス。','Perfume'],
+['fuji','フジファブリック',2000,'alt','志村正彦の季節と記憶の歌。変わった和音と懐かしさが同居します。','志村正彦'],
+['chat','チャットモンチー',2000,'alt','徳島発の3人組。飾らない言葉と骨太な演奏。'],
+['artschool','ART-SCHOOL',2000,'alt','木下理樹の痛みのあるオルタナティブ・ロック。'],
+['hoshino','星野源／SAKEROCK',2000,'groove','インスト・バンドから出発し、ブラックミュージックを歌へ。','星野源'],
+['rad','RADWIMPS',2001,'alt','野田洋次郎の言葉の量と音の混ぜ方が特徴。','野田洋次郎'],
+['bbb','Base Ball Bear',2001,'alt','青春の景色を理詰めのギターロックで描きます。'],
+['shigure','凛として時雨',2002,'alt','男女の高い声と超絶技巧。TKの出発点。'],
+['zazen','ZAZEN BOYS',2003,'alt','向井秀徳がナンバーガールの後に始めた、変則リズムのバンド。'],
+['jihen','東京事変',2004,'pop','椎名林檎と名手たちのバンド。'],
+['nine','9mm Parabellum Bullet',2004,'alt','メタルの激しさと歌謡のメロディ。'],
+['sakanaction','サカナクション',2005,'alt','札幌発。フォークの言葉、ロックバンド、クラブミュージックが合流する場所。','山口一郎 (歌手)'],
+['kinoko','きのこ帝国',2007,'alt','轟音と静けさのあいだで歌ったバンド。'],
+['kanaboon','KANA-BOON',2006,'alt','大阪発。高校の軽音楽部から出た、踊れるギターロック。'],
+['yonezu','米津玄師／ハチ',2009,'net','ボカロPハチとして登場し、自分の声でJ-POPの中心へ。','米津玄師'],
+['wowaka','wowaka／ヒトリエ',2009,'net','高速で密なボカロ曲の型を作り、後にヒトリエを率いました。','Wowaka'],
+['gezan','GEZAN',2009,'punk','マヒトゥ・ザ・ピーポーのバンド。怒りと祈りを大人数の声へ広げました。'],
+['kawatani','川谷絵音',2010,'pop','indigo la End、ゲスの極み乙女などを同時に動かす作り手。'],
+['kitani','キタニタツヤ',2011,'net','ボカロPを経て、ロックの熱を持つシンガーソングライターに。'],
+['kaneko','カネコアヤノ',2012,'folk','生活の言葉を、弾き語りとバンドの両方で鳴らします。'],
+['hitsuji','羊文学',2012,'alt','轟音ギターと澄んだ声のオルタナバンド。'],
+['suchmos','Suchmos',2013,'groove','アシッドジャズとロックを今の都会の音にしました。'],
+['tempalay','Tempalay',2014,'groove','ねじれたサイケデリック・ポップ。'],
+['kinggnu','King Gnu',2017,'pop','常田大希らの4人組。クラシック、ロック、歌謡を高密度に混ぜます。','常田大希'],
+['yorushika','ヨルシカ',2017,'net','n-bunaとsuis。文学を下敷きにした物語のアルバム。'],
+['zutomayo','ずっと真夜中でいいのに。',2018,'net','ACAねの歌とファンキーな演奏。歌謡曲と70年代後半のディスコが隠し味です。'],
+['yoasobi','YOASOBI',2019,'net','Ayaseとikura。小説を音楽にするユニット。'],
+['vaundy','Vaundy',2019,'pop','ジャンルを横断し、作詞作曲から映像まで設計します。'],
+['kaze','藤井風',2019,'groove','ピアノ弾き語りの動画から登場。本人が影響元に挙げるのは、マイケル・ジャクソンなど海外の歌手が中心です。'],
+['dios','Dios',2021,'net','たなか、Ichika Nito、ササノマリイの3人組。歌とギターと電子音が、互いの隙間を縫うように重なります。','-']];
+// 線：[影響元, 影響先, 種類 a本人 b記事 p人 m見立て, 根拠, 出典の記事を持つ組, 個別の出典URL]
+const E=[
+['jacks','happy','a','松本隆が「からっぽの世界」の歌詞に影響を受けたと公言。','happy'],
+['jacks','stalin','b','遠藤ミチロウが影響を何度も語り、「マリアンヌ」をカバーしたとされます。','jacks'],
+['okaba','happy','p','岡林がロックへ向かった時期、はっぴいえんどが伴奏を務めました。','okaba'],
+['happy','ohtaki','p','大瀧詠一はメンバー。','happy'],['happy','hosono','p','細野晴臣はメンバー。','happy'],
+['ohtaki','sugar','p','シュガー・ベイブのアルバム『SONGS』を大瀧がプロデュース。','tatsuro'],
+['sugar','tatsuro','p','山下達郎はシュガー・ベイブの中心メンバー。','tatsuro'],
+['hosono','ymo','p','細野晴臣が坂本龍一、高橋幸宏と結成。','ymo'],
+['hosono','pizz','p','1985年のデビュー作を細野がプロデュース。','pizz'],
+['hosono','hoshino','p','ソロ1作目『ばかのうた』は細野が主宰するレーベルから。雑誌の連載対談も続けました。','hoshino'],
+['okaba','southern','b','桑田佳祐が、岡林から影響を受けた人物に挙げられています。','okaba'],
+['takuro','southern','a','桑田佳祐が著書『ロックの子』で、拓郎への共感が曲作りを始めるきっかけだったと記述。','takuro'],
+['takuro','miyuki','b','デビュー前の中島みゆきは、拓郎の熱心な追っかけだったとされます。','miyuki'],
+['takuro','spitz','b','草野マサムネが小学生のころに愛好した音楽の一つ。','@草野マサムネ'],
+['takada','sakanaction','a','山口一郎は、実家の喫茶店でのライブなどで触れたフォークを音楽の始まりとしています。','sakanaction'],
+['tomobe','sakanaction','a','山口一郎が大きな影響を受けたフォーク歌手の一人。','sakanaction','http://www.cpra.jp/web2/plazaweb/interview/2011/vol033.html'],
+['rc','elekashi','b','RCサクセションのコピーから始まり、初作にも影響が見えるとされます。','elekashi'],
+['rc','fish','b','佐藤伸治が忌野清志郎とRCサクセションから強い影響を受けたとされます。','fish','https://lp.p.pia.jp/article/news/78532/index.html'],
+['rc','unicorn','b','奥田民生が敬愛する歌い手に忌野清志郎。','@奥田民生','https://popscene.jp/news/052419'],
+['rc','mrchildren','b','桜井和寿が忌野清志郎から強い影響を受けたとされます。','@桜井和寿'],
+['rc','ajikan','b','後藤正文が忌野清志郎を深く敬愛。','@後藤正文','https://l-tike.com/concert/feature/asiankung-fugeneration/18121700/'],
+['yuming','quruli','a','岸田繁が尊敬するミュージシャンに挙げています。','@岸田繁','https://www.oricon.co.jp/news/69565/full/'],
+['yuming','rad','a','野田洋次郎が愛聴するミュージシャンに挙げています。','rad','https://niewmedia.com/series/whatsniewmusic/008_edski_wrski/2/'],
+['yuming','suchmos','b','メンバーが小学生で初めて行ったコンサートがユーミン。音楽的な影響も受けたとされます。','suchmos','https://e-talentbank.co.jp/news/music/39139/'],
+['southern','mrchildren','a','桜井和寿が影響を受けた一人に桑田佳祐を挙げています。','@桜井和寿','https://hochi.news/articles/20260330-OHT1T51226.html?page=1'],
+['southern','yemon','b','吉井和哉は結成前、サザンのコピーバンドでギターを弾いていました。','yemon'],
+['southern','ajikan','b','後藤正文が小学生のころ、親の車で聴いた音楽の一つ。','@後藤正文'],
+['ymo','denki','b','石野卓球は小学生のころ『ソリッド・ステイト・サヴァイヴァー』に衝撃を受けたとされます。','ymo'],
+['ymo','buck','b','影響源として述べているとされます。','buck'],
+['ymo','larc','b','tetsuyaが小学6年生ごろからよく聴いた音楽。','larc','https://www.billboard-japan.com/special/detail/1533'],
+['ymo','mrchildren','b','影響を受けた邦楽の一つに挙げられています。','mrchildren'],
+['ymo','perfume','m','電子音とポップな歌を大衆の真ん中に置く系譜として結びました。直接の発言は見つけていません。'],
+['hirasawa','yonezu','a','18歳ごろに出会い、「MOTHER」を人生を変えた1曲と語っています。','yonezu','https://www.j-wave.co.jp/original/otoajito/171.html'],
+['yano','harakami','p','2007年に2人のユニット yanokami でデビュー。','harakami'],
+['inu','kaneko','a','町田康の言葉が大好きだと語り、音楽性からも強い影響を受けたとされます。','kaneko'],
+['happy','kaneko','b','ライブハウスで出会った友人に教わって聴くようになりました。','kaneko'],
+['happy','sunny','m','70年代の日本語ロックを90年代に鳴らし直した系譜。2016年に『ゆでめん』のトリビュートライブも行っています。','sunny'],
+['happy','quruli','m','日本語とロックの混ぜ方の系譜。2002年のトリビュート盤に参加しています。','quruli'],
+['stalin','buck','b','パンクの影響源としてThe Stalinの名前。','buck'],
+['stalin','spitz','b','草野マサムネが影響を受けた日本のロックの一つ。','@草野マサムネ'],
+['boowy','glay','a','TAKUROが、最も影響を受けたバンドとして語っています。','glay','https://barks.jp/news/906605/'],
+['boowy','dir','b','薫がコピーし、Toshiyaが楽器を始めるきっかけにもなりました。','dir'],
+['bluehearts','glay','a','TAKUROが好んで聴いた日本のバンドの一つ。','glay','https://barks.jp/news/906605/'],
+['bluehearts','dir','b','Dieがバンドに興味を持つきっかけの一つ。','dir'],
+['bluehearts','spitz','b','「人にやさしく」に出会い、自分のやりたい事を先にやられたと感じたことが、今の音への転機に。','spitz'],
+['bluehearts','ajikan','b','後藤正文が自分で初めて買ったCDが「青空」。','@後藤正文','https://natalie.mu/music/column/375597'],
+['bluehearts','rad','b','メンバーが学生時代にコピーしていました。','@RADWIMPS'],
+['deadend','lunasea','a','メンバー全員が多大な影響を公言。','lunasea'],
+['deadend','larc','b','メンバーが共通して好んだバンド。初期作に影響が見えるとされます。','larc','https://jbpress.ismedia.jp/articles/-/80746'],
+['deadend','kuroyume','b','清春がMORRIEの影響を受け、初期にコピーもしていました。','kuroyume'],
+['deadend','dir','b','薫が中学生のころによく聴いたバンド。','dir'],
+['derlanger','lunasea','b','INORANが尊敬しているとされます。','lunasea'],
+['derlanger','dir','b','Dieが愛聴盤に『LA VIE EN ROSE』を選び、薫はコピーもしていました。','dir','https://www.hmv.co.jp/news/article/1107290061/'],
+['derlanger','kuroyume','b','カバーが確認されています。','kuroyume','https://barks.jp/news/708625/'],
+['buck','dir','a','京が、切り抜きを見たことが音楽に興味を持ったきっかけだと語っています。','dir'],
+['x','dir','a','京が影響を受けたと語り、Shinyaもテレビで見てバンドを始めました。','dir'],
+['x','shigure','a','ピエール中野が、YOSHIKIから大きな衝撃を受けてドラムを始めたと語っています。','shigure','http://music.blog.so-net.ne.jp/brandnew08_033'],
+['x','bump','a','直井由文がベースに興味を持つきっかけ。升秀夫も影響を受けています。','bump','https://www.bumpofchicken.com/contents/articles/interview/3500'],
+['x','rad','b','メンバーが学生時代にコピーバンドを組んでいました。','@RADWIMPS','https://www.tfm.co.jp/lock/hajimarinouta/hajimari_1994_01.html'],
+['x','tempalay','b','藤本夏樹は、X JAPANのコピーバンドに誘われてドラムを始めました。','tempalay','https://www.asahi.com/and_M/20200420/11540297/'],
+['lunasea','shigure','b','ピエール中野が影響を受けたバンドの一つ。','shigure'],
+['lunasea','bump','a','直井由文と升秀夫が影響を語っています。','bump','https://www.bumpofchicken.com/contents/articles/interview/3501'],
+['unicorn','mrchildren','a','桜井和寿がアマチュア時代に見て、明るい音楽へ方向転換したと語っています。','unicorn'],
+['unicorn','spitz','b','草野マサムネが敬愛するミュージシャンに挙げています。','@草野マサムネ','http://www.unicorn.jp/special/100th/'],
+['unicorn','ajikan','b','後藤正文が中学生のころから聴き、大きな影響を受けたとされます。','@後藤正文'],
+['unicorn','fuji','a','志村正彦は15歳で奥田民生のライブを見て、音楽の道を志しました。','fuji'],
+['unicorn','quruli','b','岸田繁が奥田民生を尊敬しています。','@岸田繁','https://junjoumusuko.com/feature/special_kishida'],
+['unicorn','hoshino','b','アルバム『服部』を聴き倒したとされます。','hoshino'],
+['elekashi','spitz','b','草野マサムネが影響を受けた日本のロックの一つ。','@草野マサムネ'],
+['elekashi','ringo','b','高校時代、日本語の歌詞を受け入れるきっかけの一つ。','ringo','https://sp.universal-music.co.jp/ringo/special/plugin/012/012_2.htm'],
+['bjc','ringo','a','浅井健一の大ファンだと公言。「丸ノ内サディスティック」のベンジーは浅井の愛称です。','ringo','https://sp.universal-music.co.jp/ringo/special/saga/rat/007/007_1.htm'],
+['bjc','spitz','b','草野マサムネが浅井健一の詩を「日本語ロックの最高峰」と絶賛。','@草野マサムネ'],
+['bjc','kinggnu','b','常田大希が影響を受けた邦楽バンドの一つ。','kinggnu'],
+['bjc','suchmos','b','高校時代に熱中したガレージロックの一つ。','suchmos','https://www.cinra.net/article/interview-201507-suchmos'],
+['bjc','nine','b','菅原卓郎が影響を受けた一人とされます。','bjc'],
+['bjc','artschool','b','木下理樹が影響を受けた一人とされます。','bjc'],
+['bjc','fish','b','佐藤伸治が影響を受けた一人とされます。','bjc'],
+['tmge','ajikan','a','後藤正文が結成前からの影響を語っています。英単語を並べたバンド名も倣ったもの。','tmge'],
+['tmge','nine','b','英単語を並べたバンド名が、同じ発想で付けられたとされます。','tmge','https://rooftop.seesaa.net/article/40200323.html'],
+['tmge','kinggnu','b','常田大希が影響を受けた邦楽バンドの一つ。','kinggnu'],
+['tmge','suchmos','b','高校時代に熱中したガレージロックの一つ。','suchmos','https://www.cinra.net/article/interview-201507-suchmos'],
+['tmge','kitani','b','アジカンの次に傾倒したバンドの一つ。','kitani','https://natalie.mu/music/pp/kitanitatsuya'],
+['yemon','ringo','b','影響を受けたミュージシャンの一人に挙げられています。','yemon'],
+['yemon','nine','b','影響を受けたミュージシャンの一組に挙げられています。','yemon'],
+['yemon','kitani','b','吉井和哉を「男として憧れる対象」と語ったとされます。','yemon'],
+['flip','cornelius','p','小山田圭吾が解散後に始めたソロ。','cornelius'],['flip','ozaken','p','小沢健二が解散後にソロ活動を開始。','ozaken'],
+['scha','ozaken','p','1994年の「今夜はブギー・バック」で共演。','ozaken'],
+['eastern','numbergirl','a','向井秀徳が、とても敬愛しているバンドに挙げています。','@向井秀徳'],
+['butchers','numbergirl','a','向井秀徳が、昔から尊敬するバンドに挙げています。','butchers'],
+['eastern','ajikan','a','後藤正文が「日本語ロックの素晴らしさに気づくことができた」存在だと述べています。','ajikan','https://spincoaster.com/rootscoaster-vol-14-gotch'],
+['sunny','ajikan','b','後藤正文が大きな影響を受け、日本語の語感を重視した作詞へ。','@後藤正文','https://natalie.mu/music/column/375597'],
+['numbergirl','ajikan','b','強い影響を受け、「N.G.S」（ナンバーガール・シンドローム）という曲も作りました。','ajikan'],
+['numbergirl','zazen','p','向井秀徳が解散後に始めたバンド。','zazen'],
+['numbergirl','ringo','a','向井秀徳から受けた影響の大きさを、たびたび公言。','ringo','https://qetic.jp/music/number-girl-140522/113655/'],
+['numbergirl','sakanaction','a','山口一郎が影響を受けたと言及。','sakanaction','https://rockinon.com/news/detail/188438'],
+['numbergirl','shigure','a','影響を公言しているバンドの一組とされます。','numbergirl'],
+['numbergirl','artschool','a','影響を公言しているバンドの一組とされます。','numbergirl'],
+['numbergirl','bbb','a','影響を公言しているバンドの一組とされます。','numbergirl'],
+['numbergirl','kinoko','a','複数のメンバーが好きなアーティストに挙げています。','kinoko','https://ototoy.jp/feature/index.php/20120511'],
+['numbergirl','hoshino','a','影響を公言している一人とされます。','numbergirl'],
+['numbergirl','kawatani','a','影響を公言している一人とされます。','numbergirl'],
+['numbergirl','wowaka','a','「初音ミクがおれの母親ならナンバーガールは父親です」と発言。','wowaka','https://natalie.mu/music/pp/hitorie'],
+['pillows','mrchildren','b','桜井和寿が深く敬愛し、強い影響を受けたとされます。','@桜井和寿','https://www.cinra.net/article/interview-201703-thepillows'],
+['judy','shigure','b','メンバーが高校のころバンドでコピーしていました。','shigure','http://music.blog.so-net.ne.jp/brandnew08_033'],
+['spitz','yonezu','a','音楽との出会いになったバンドの一つに挙げています。','yonezu'],
+['spitz','kawatani','a','草野マサムネを憧れの人とし、indigo la Endの名も『インディゴ地平線』から。','kawatani','https://realsound.jp/2014/04/indigo_3.html'],
+['spitz','kaneko','a','歌詞が好きな人の一人に草野マサムネを挙げています。','kaneko'],
+['mrchildren','rad','b','野田洋次郎が大きな影響を受け、敬愛しているとされます。','rad','https://rockinon.com/blog/japan/134847'],
+['mrchildren','bbb','b','小出祐介が初めて通しで聴いた『深海』が、テーマを立てるアルバム作りに影響。','bbb','https://natalie.mu/music/column/500178'],
+['rhymester','bbb','b','小出祐介がリスペクトし、共演を依頼していました。','@小出祐介','https://natalie.mu/music/pp/bbb05'],
+['cornelius','sakanaction','a','山口一郎が、音楽性から影響を受けたと言及。','sakanaction','https://rockinon.com/news/detail/188438'],
+['denki','sakanaction','a','山口一郎が、音楽性から影響を受けたと言及。','sakanaction','https://rockinon.com/news/detail/188438'],
+['harakami','sakanaction','a','レコード店で働いていたころに耳にし、電子音楽にのめり込んだと述べています。','sakanaction'],
+['sbd','sakanaction','b','永積タカシを、自分の歌唱に大きな影響を与えた歌い手に挙げています。','sakanaction'],
+['quruli','sakanaction','a','2026年5月のラジオで「多大なる影響を受けた大好きなバンド」と紹介。くるりと同じレーベルを目指した話も。','','https://miyearnzzlabo.com/archives/120009'],
+['supercar','sakanaction','b','スーパーカーが示したバンドとダンスミュージックの融合を押し進めた存在、という評論。','','https://realsound.jp/2018/05/post-192877_2.html'],
+['supercar','chat','b','いしわたり淳治がプロデューサーとして関わった、直接の影響下にあるバンドという評論。','','https://realsound.jp/2018/05/post-192877_2.html'],
+['supercar','nine','b','いしわたり淳治が関わった、直接の影響下にあるバンドという評論。','','https://realsound.jp/2018/05/post-192877_2.html'],
+['supercar','bbb','b','学生時代にコピーし、当時のバンド名「PLANET」もスーパーカーの曲名から。','','https://realsound.jp/2018/05/post-192877_2.html'],
+['supercar','hitsuji','a','影響を受けた尊敬するミュージシャンの一組。','hitsuji','https://news.j-wave.co.jp/2022/04/content-43.html'],
+['harakami','quruli','p','「ばらの花」のリミックスなどを手がけ、くるりのイベントでも共演。','harakami'],
+['fish','kinoko','a','メンバーが好きなアーティストに挙げています。','kinoko','https://ototoy.jp/feature/index.php/20130208'],
+['bump','kinoko','a','メンバーが好きなアーティストに挙げています。','kinoko','https://ototoy.jp/feature/index.php/20130208'],
+['hikaru','kinoko','a','メンバーが好きなアーティストに挙げています。','kinoko','https://ototoy.jp/feature/index.php/20130208'],
+['bump','rad','a','野田洋次郎が「ずっと大大大好きな大先輩」と語っています。','rad','https://www.sponichi.co.jp/entertainment/news/2023/04/17/articles/20230417s00041000356000c.html'],
+['bump','yonezu','a','最も影響を受けたアーティストだと公言。','yonezu'],
+['bump','kitani','b','アジカンの次に傾倒したバンドの一つ。','kitani','https://natalie.mu/music/pp/kitanitatsuya'],
+['ajikan','rad','a','野田洋次郎が愛聴するミュージシャンに挙げています。','rad','https://niewmedia.com/series/whatsniewmusic/008_edski_wrski/2/'],
+['ajikan','yonezu','a','音楽との出会いになったバンドの一つ。「24時」が特に好きだと語っています。','yonezu'],
+['ajikan','kanaboon','b','高校の軽音楽部でアジカンのコピーから始まりました。','kanaboon','https://realsound.jp/2026/01/post-2278970.html'],
+['ajikan','kitani','a','「遥か彼方」が音楽の原体験で、最も尊敬するバンド。','kitani','https://realsound.jp/2023/04/post-1305081_2.html'],
+['ajikan','hitsuji','a','影響を受けた尊敬するミュージシャンの一組。','hitsuji','https://news.j-wave.co.jp/2022/04/content-43.html'],
+['ajikan','kinggnu','b','新井和輝が影響を公言している一人とされます。','ajikan'],
+['rad','yonezu','a','高校時代から聴き、「偉大な父親のような存在」と語っています。','yonezu','https://rockinon.com/news/detail/133659/'],
+['ringo','jihen','p','椎名林檎が中心になって結成。','jihen'],
+['ringo','yonezu','b','愛聴するミュージシャンの一人。','yonezu'],
+['jihen','hitsuji','b','学生時代にコピーしていました。','hitsuji','http://www.switch-store.net/hpgen/HPB/entries/382.html'],
+['yura','kawatani','a','影響を受けたギタリストの一人に坂本慎太郎。','kawatani','https://realsound.jp/2014/04/indigo_2.html'],
+['sbd','kawatani','b','ゲスの極み乙女のメンバーが影響を受けた邦楽に挙げています。','@ゲスの極み乙女'],
+['chat','kaneko','b','中学3年でギターを始めたきっかけ。','kaneko'],
+['chat','hitsuji','a','影響を受けた尊敬するミュージシャンの一組。','hitsuji','https://news.j-wave.co.jp/2022/04/content-43.html'],
+['nine','hitsuji','b','学生時代にコピーしていました。','hitsuji','http://www.switch-store.net/hpgen/HPB/entries/382.html'],
+['sakanaction','hitsuji','a','影響を受けた尊敬するミュージシャンの一組。','hitsuji','https://news.j-wave.co.jp/2022/04/content-43.html'],
+['sakanaction','vaundy','a','尊敬する好きなミュージシャンに挙げています。','vaundy','https://news.j-wave.co.jp/2020/06/post-6103.html'],
+['wowaka','yonezu','a','友人として刺激を受け、「ワールズエンド・ダンスホール」を聴いて食事が喉を通らなくなったと語っています。','yonezu','https://www.daily.co.jp/gossip/2019/04/08/0012223521.shtml'],
+['wowaka','kitani','a','影響を受けたボカロPの一人。','kitani','https://natalie.mu/music/pp/kitanitatsuya'],
+['hoshino','kitani','b','表現や音楽性から大きな影響を受けたとされます。','kitani'],
+['wowaka','yoasobi','m','言葉を間断なく詰める譜割りの系譜。評論はボカロ文化の影響までを指摘していて、wowakaの名指しは見つけていません。','yoasobi','https://realsound.jp/2021/11/post-898332.html']];
+N.push(['dir','DIR EN GREY',1997,'v','痛みを音にし続け、海外でも支持を得たヘヴィロックバンド。']);
+N.push(['yosui','井上陽水',1969,'folk','独特の言葉と声で、フォークからポップスまでを渡ってきた歌い手。'],
+['haino','灰野敬二',1970,'punk','叫びと轟音、静けさまでを一人で行き来する即興の音楽家。'],
+['murashita','村下孝蔵',1980,'folk','澄んだ声と情景の細やかさで知られるシンガーソングライター。'],
+['akina','中森明菜',1982,'kayo','80年代の歌謡曲を代表する、陰影の深い歌い手。'],
+['boredoms','BOREDOMS',1986,'punk','大阪発。ロックの形を壊しながら広げた、世界でも支持されるバンド。'],
+['arai','新居昭乃',1986,'pop','アニメ音楽でも愛される、浮遊感のある歌と響きの作り手。'],
+['amazarashi','amazarashi',2007,'alt','青森発。言葉を前に出した、詩の朗読に近いロック。']);
+E.push(['yosui','mrchildren','b','桜井和寿が影響を受けた一人とされます。','@桜井和寿'],
+['yosui','unicorn','b','奥田民生が敬愛する歌い手の一人。','@奥田民生'],
+['yosui','yorushika','b','n-bunaが影響を受けたフォークロックの作り手とされます。','@N-buna'],
+['murashita','yorushika','a','suisが「歌声の軸にあるのは、父の影響で聴いていた村下孝蔵さん」と語っています。','','https://news.livedoor.com/article/detail/16994181/'],
+['amazarashi','yorushika','a','n-bunaが2015年に「最近で一番影響を受けた」と語り、特に詞の世界に惹かれたと話しています。','','https://barks.jp/news/753078/'],
+['akina','dir','a','京が影響を受けたアーティストに挙げています。','dir'],
+['akina','zutomayo','a','ACAねが学生のころからよく歌い、それが根付いていると語っています。','','https://times.abema.tv/articles/-/10069885'],
+['arai','dios','a','ササノマリイが、コード進行やメロディの乗せ方に大きな影響を受けたと語っています。','','https://realsound.jp/2016/12/post-10441.html'],
+['haino','gezan','a','マヒトゥ・ザ・ピーポーが大阪で出会い、一緒にレコード屋を回って多くを教わったと語っています。','','https://natalie.mu/music/column/660414'],
+['boredoms','gezan','a','マヒトゥ・ザ・ピーポーが、初期の「音楽をどれだけ壊していけるか」という姿勢への影響が大きいと語っています。','','https://natalie.mu/music/column/660414'],
+['ringo','kaze','m','デビュー前からYouTubeで13曲をカバーしたと紹介されています。本人が影響を語った発言は見つけていません。','','https://note.com/thecreator744/n/nc4ca465885dc']);
+
+N.push(["focru", "ザ・フォーク・クルセダーズ", 1965, "folk", "「帰って来たヨッパライ」で、自主制作の遊び心を全国へ届けたグループ。"],
+["sada", "さだまさし", 1973, "folk", "物語と語りの名手。フォークと歌謡のあいだを歩いてきました。"],
+["nagabuchi", "長渕剛", 1978, "folk", "弾き語りから荒々しいロックまで、生き方ごと歌う人。"],
+["orisaka", "折坂悠太", 2013, "folk", "民謡やジャズの節回しを、今の弾き語りに編み込みます。"],
+["tulip", "チューリップ", 1971, "pop", "福岡発。ビートルズの影を日本語のポップスに変えたバンド。", "チューリップ (バンド)"],
+["offcourse", "オフコース", 1970, "pop", "小田和正らの緻密なコーラスと、都会的なバラード。"],
+["kai", "甲斐バンド", 1974, "pop", "福岡発。都会の夜を歌うロックで、後の歌い手に響きました。"],
+["hamada", "浜田省吾", 1975, "pop", "若者の現実を歌うロックで、多くの後輩に慕われます。"],
+["alfee", "THE ALFEE", 1973, "pop", "フォークからハードロックまで、三声の歌で鳴らす3人組。"],
+["anzen", "安全地帯／玉置浩二", 1973, "pop", "圧倒的な歌唱で、世代を超えた歌い手たちが手本に挙げます。", "玉置浩二"],
+["sano", "佐野元春", 1980, "pop", "街の言葉とロックンロールを結び、日本語の乗せ方を変えました。"],
+["tm", "TM NETWORK／小室哲哉", 1983, "pop", "シンセとロックを組み合わせ、90年代のヒットの作り方につながりました。", "TMNETWORK"],
+["ozaki", "尾崎豊", 1983, "pop", "10代の孤独と反抗を、自分の言葉で叫んだ歌い手。"],
+["rebecca", "レベッカ", 1984, "pop", "NOKKOの歌で、女性ボーカルのバンドを大衆に広げました。", "レベッカ (バンド)"],
+["okamura", "岡村靖幸", 1986, "groove", "ファンクと早口の言葉、青春の過剰さを一人で鳴らします。"],
+["kubota", "久保田利伸", 1986, "groove", "ソウルとファンクの歌い方を、日本のポップスに根づかせました。"],
+["dct", "DREAMS COME TRUE", 1988, "pop", "吉田美和の歌と、ソウル仕込みのポップス。"],
+["bz", "B'z", 1988, "pop", "ハードロックのギターとポップな歌で、記録的な売上を残しました。"],
+["ulfuls", "ウルフルズ", 1988, "pop", "大阪発。ソウルとユーモアを大声で鳴らすバンド。"],
+["makihara", "槇原敬之", 1990, "pop", "生活の細部を、覚えやすいメロディにする人。"],
+["fukuyama", "福山雅治", 1990, "pop", "ビートロックとフォークを土台にした歌い手、俳優。"],
+["zard", "ZARD", 1991, "pop", "坂井泉水の言葉で、90年代の空気を代表します。"],
+["saito", "斉藤和義", 1993, "pop", "フォークもハードロックも通ってきた、飾らないロックの人。"],
+["tmr", "T.M.Revolution", 1996, "pop", "西川貴教のソロ。高速のデジタルビートと強い声。"],
+["yuzu", "ゆず", 1996, "pop", "横浜の路上から出た2人組。弾き語りの波を起こしました。", "ゆず (音楽グループ)"],
+["cocco", "Cocco", 1997, "pop", "沖縄出身。激しい音と、むき出しの言葉。"],
+["suga", "スガシカオ", 1997, "groove", "ざらついた声と、体温の低いファンク。"],
+["ayu", "浜崎あゆみ", 1998, "pop", "自分で書いた言葉で、世代の気分を背負いました。"],
+["aiko", "aiko", 1998, "pop", "独特の和音の動きで、恋の細部を歌います。", "Aiko"],
+["misia", "MISIA", 1998, "groove", "広い声域で、日本のR&Bを大きな歌にしました。"],
+["hirai", "平井堅", 1995, "groove", "R&Bの歌い回しと、日本語のバラード。"],
+["kobukuro", "コブクロ", 1998, "pop", "堺の路上から出た、二声の歌の2人組。"],
+["ikimono", "いきものがかり", 1999, "pop", "路上から始まった、まっすぐな歌のグループ。"],
+["sukima", "スキマスイッチ", 1999, "pop", "ピアノと歌の2人組。J-POPの作りの良さが光ります。"],
+["remio", "レミオロメン", 2000, "pop", "山梨発の3人組。季節の歌を大きく響かせました。"],
+["superfly", "Superfly", 2003, "pop", "越智志帆の、70年代ロック仕込みの力強い歌。"],
+["backnumber", "back number", 2004, "pop", "弱さを隠さない恋の歌を鳴らす3人組。"],
+["yui", "YUI", 2004, "pop", "福岡発。ギターを抱えた等身大の歌い手。"],
+["sekaowa", "SEKAI NO OWARI", 2007, "pop", "物語の世界を、音と舞台で組み立てる4人組。"],
+["lisa", "LiSA", 2010, "pop", "アニメの歌を、ロックの大舞台へ引き上げた歌い手。"],
+["aimer", "Aimer", 2011, "pop", "かすれた低い声で、影のある歌を歌います。"],
+["higedan", "Official髭男dism", 2012, "pop", "山陰から出た4人組。ソウルとメタルを隠し味にした高密度のポップス。"],
+["macaroni", "マカロニえんぴつ", 2012, "pop", "転がる展開と歌心のある、にぎやかなバンド。"],
+["mrsga", "Mrs. GREEN APPLE", 2013, "pop", "大森元貴の高い声と、色の多い曲作り。"],
+["aimyon", "あいみょん", 2015, "pop", "フォークの匂いを残した、率直な言葉の歌い手。"],
+["yuuri", "優里", 2019, "pop", "路上と配信から広がった、語るような歌。"],
+["hibari", "美空ひばり", 1949, "kayo", "戦後の歌謡界を代表する歌い手。ジャズも演歌も歌いこなしました。"],
+["julie", "沢田研二", 1967, "kayo", "ザ・タイガースからソロへ。歌に衣装と演出を重ねたスター。"],
+["momoe", "山口百恵", 1973, "kayo", "10代で歌謡曲の頂点に立ち、21歳で引退しました。"],
+["pinklady", "ピンク・レディー", 1976, "kayo", "歌と振り付けで、国中の子どもを踊らせた2人組。"],
+["seiko", "松田聖子", 1980, "kayo", "一流の作り手が集まった、80年代アイドルの中心。"],
+["checkers", "チェッカーズ", 1980, "kayo", "福岡発。ロカビリーの匂いを持つアイドル的バンド。"],
+["smap", "SMAP", 1988, "kayo", "さまざまな作り手の曲を、国民的な歌にしたグループ。"],
+["amuro", "安室奈美恵", 1992, "kayo", "ダンスとR&Bで、歌うスターの形を変えました。"],
+["morning", "モーニング娘。", 1997, "kayo", "つんく♂の曲と、入れ替わり続ける編成。"],
+["arashi", "嵐", 1999, "kayo", "歌とラップを混ぜたポップスの5人組。", "嵐 (グループ)"],
+["akb", "AKB48", 2005, "kayo", "劇場から始まった、大人数アイドルの時代の中心。"],
+["babymetal", "BABYMETAL", 2010, "kayo", "アイドルとメタルを合体させ、世界の舞台へ出ました。"],
+["bish", "BiSH", 2015, "kayo", "「楽器を持たないパンクバンド」を名乗ったグループ。"],
+["muraha", "村八分", 1969, "punk", "京都発。だらりとした危うさの、日本語ロックンロール。", "村八分 (バンド)"],
+["carol", "キャロル（矢沢永吉）", 1972, "punk", "革ジャンのロックンロールと、英語のように響く日本語。", "キャロル (バンド)"],
+["arb", "ARB", 1977, "punk", "働く人の目線のロック。80年代のバンドが次々に影響を語ります。", "ARB (バンド)"],
+["starclub", "THE STAR CLUB", 1977, "punk", "名古屋のパンクの長寿バンド。"],
+["sheena", "シーナ&ロケッツ", 1978, "punk", "鮎川誠のギターとシーナの歌。福岡のロックの柱。", "シーナ&ザ・ロケッツ"],
+["anarchy", "アナーキー", 1978, "punk", "埼玉発。怒りを日本語でぶつけたパンクの先頭。", "アナーキー (バンド)"],
+["roosters", "ルースターズ", 1979, "punk", "北九州発。鋭いビートから、後に内省的な音へ。"],
+["junsky", "JUN SKY WALKER(S)", 1980, "punk", "歩行者天国から出た、バンドブームの旗手。"],
+["shonen", "少年ナイフ", 1981, "punk", "大阪発の女性バンド。素朴なパンクで海外でも愛されます。"],
+["laughin", "LAUGHIN' NOSE", 1981, "punk", "自主制作の時代に、パンクを広めたバンド。"],
+["highlows", "↑THE HIGH-LOWS↓", 1995, "punk", "甲本ヒロトと真島昌利が、ブルーハーツの後に始めたバンド。"],
+["going", "GOING STEADY", 1996, "punk", "峯田和伸らの青春パンク。銀杏BOYZの前身。"],
+["gingnang", "銀杏BOYZ", 2003, "punk", "峯田和伸のバンド。恋と衝動を裸のまま鳴らします。"],
+["cromagnons", "ザ・クロマニヨンズ", 2006, "punk", "甲本ヒロトと真島昌利の、余計な物のないロックンロール。"],
+["mad", "THE MAD CAPSULE MARKETS", 1985, "melo", "パンクに電子音とヘヴィな音を混ぜた、ラウドの先駆け。"],
+["histan", "Hi-STANDARD", 1991, "melo", "英語詞のメロディックパンクを独立レーベルから大ヒットさせ、「AIR JAM」で一つの時代を作りました。"],
+["husking", "HUSKING BEE", 1994, "melo", "90年代メロディックパンクの中心の一つ。日本語詞にも進みました。"],
+["brahman", "BRAHMAN", 1995, "melo", "ハードコアと民族音楽を混ぜた、張りつめた4人組。"],
+["kemuri", "KEMURI", 1995, "melo", "前向きな言葉の、日本のスカパンクの代表。"],
+["snail", "SNAIL RAMP", 1995, "melo", "スカとメロディックパンクで、2000年前後を走りました。"],
+["dragonash", "Dragon Ash", 1996, "melo", "パンクから始まり、ヒップホップを混ぜてミクスチャーを大衆へ広げました。"],
+["tenfeet", "10-FEET", 1997, "melo", "京都発。メロディックパンクにレゲエやラップを混ぜる3人組。"],
+["rize", "RIZE", 1997, "melo", "ラップとヘヴィなギターのミクスチャーバンド。"],
+["hawaiian6", "HAWAIIAN6", 1997, "melo", "哀愁のあるメロディックパンク。"],
+["ellegarden", "ELLEGARDEN", 1998, "melo", "細美武士の歌とパンクの勢いで、2000年代の若いバンドの手本に。"],
+["mongol", "MONGOL800", 1998, "melo", "沖縄発の3人組。「小さな恋のうた」は世代の歌になりました。"],
+["hormone", "マキシマム ザ ホルモン", 1998, "melo", "メタル、ファンク、歌謡を詰め込む八王子のバンド。"],
+["ken", "Ken Yokoyama", 2004, "melo", "Hi-STANDARDの横山健が率いるバンド。", "横山健"],
+["sim", "SiM", 2004, "melo", "レゲエとラウドを混ぜる湘南のバンド。"],
+["oor", "ONE OK ROCK", 2005, "melo", "世界を回る、日本のラウドロックの代表。"],
+["coldrain", "coldrain", 2007, "melo", "名古屋発。英語詞で鳴らすヘヴィなロック。", "Coldrain"],
+["fear", "Fear, and Loathing in Las Vegas", 2008, "melo", "神戸発。ダンスビートと絶叫を高速でつなぎます。"],
+["forty", "04 Limited Sazabys", 2008, "melo", "名古屋発。高い声のメロディックパンク。"],
+["kyuso", "キュウソネコカミ", 2009, "melo", "関西発。笑いと皮肉を全力で鳴らすバンド。"],
+["mwam", "MAN WITH A MISSION", 2010, "melo", "オオカミの姿の5人組。デジタルとラウドを混ぜます。"],
+["wanima", "WANIMA", 2010, "melo", "熊本出身。明るいメロディックパンクで大会場へ。"],
+["yabat", "ヤバイTシャツ屋さん", 2012, "melo", "大阪発。あるある話をパンクで鳴らす3人組。"],
+["grapevine", "GRAPEVINE", 1993, "alt", "大阪発。渋い歌とうねる演奏の実力派。"],
+["syrup", "syrup16g", 1993, "alt", "沈む言葉と美しいギターの3人組。", "Syrup16g"],
+["tric", "TRICERATOPS", 1996, "alt", "踊れるリフのロックを鳴らす3人組。"],
+["nakamura", "中村一義", 1997, "alt", "自宅録音から、日本語ロックの新しい語り口を作りました。"],
+["backhorn", "THE BACK HORN", 1998, "alt", "生と死をまっすぐに叫ぶ4人組。"],
+["mono", "MONO", 1999, "alt", "言葉のない轟音で、世界を回るバンド。"],
+["toe", "toe", 2000, "alt", "複雑なリズムと柔らかい響きの、演奏中心のバンド。", "Toe"],
+["sambo", "サンボマスター", 2000, "alt", "ソウルの熱と、叫ぶような日本語。"],
+["uver", "UVERworld", 2000, "alt", "滋賀発。ロックに電子音とラップを重ねます。"],
+["creephyp", "クリープハイプ", 2001, "alt", "尾崎世界観の高い声と、ひねった恋の歌。"],
+["unison", "UNISON SQUARE GARDEN", 2004, "alt", "忙しい演奏と甘いメロディの3人組。"],
+["beaver", "SUPER BEAVER", 2005, "alt", "言葉をまっすぐ手渡す、東京の4人組。"],
+["soutaisei", "相対性理論", 2006, "alt", "脱力した声と謎めいた言葉で、ネット世代にも響きました。", "相対性理論 (バンド)"],
+["myhair", "My Hair is Bad", 2008, "alt", "上越発。恋の終わりを生々しく語ります。"],
+["frederic", "フレデリック", 2009, "alt", "神戸発。癖になる反復の、踊れるロック。", "フレデリック (バンド)"],
+["keytalk", "KEYTALK", 2009, "alt", "下北沢発。祭りのような高速のダンスロック。"],
+["shishamo", "SHISHAMO", 2010, "alt", "川崎発の3人組。学校の恋を物語にします。"],
+["flowerkuma", "クレイジーケンバンド", 1997, "groove", "横浜発。歌謡、ソウル、ロックを粋に混ぜます。"],
+["kirinji", "キリンジ", 1996, "groove", "凝った和音と皮肉の効いた詞。兄弟で始めたポップス。"],
+["cero", "cero", 2004, "groove", "東京のバンド。ジャズやソウルの揺れを日本語の歌へ。", "Cero (バンド)"],
+["omoi", "Omoinotake", 2012, "groove", "島根出身。ピアノとリズムで踊らせる3人組。"],
+["nakamurakaho", "中村佳穂", 2016, "groove", "話すように歌う、即興の鍵盤弾き。"],
+["originallove", "Original Love", 1985, "shibuya", "田島貴男のソウルフルな歌。渋谷系の隣にいました。"],
+["skapara", "東京スカパラダイスオーケストラ", 1985, "shibuya", "スカを軸に、歌い手を招いて共演を重ねる大所帯。"],
+["ito", "いとうせいこう", 1986, "hip", "日本語でラップを乗せる方法を、早くから試した先駆者。"],
+["buddha", "BUDDHA BRAND", 1990, "hip", "ニューヨーク仕込みの、濃い言葉遊びのグループ。"],
+["giddra", "キングギドラ（Zeebra）", 1993, "hip", "硬い韻の踏み方で、日本語ラップの型を作りました。", "キングギドラ (ヒップホップグループ)"],
+["rip", "RIP SLYME", 1994, "hip", "軽やかな掛け合いで、ラップを夏の歌にしました。"],
+["nujabes", "Nujabes", 1995, "hip", "ジャズの響きをビートにした、世界で愛される作り手。"],
+["ozro", "OZROSAURUS", 1996, "hip", "横浜の地元を背負うMACCHOのグループ。"],
+["kick", "KICK THE CAN CREW", 1996, "hip", "KREVAら3人の、韻の技とヒット曲。"],
+["bluehrb", "THA BLUE HERB", 1997, "hip", "札幌から、長く重い語りのラップを発信。"],
+["mflo", "m-flo", 1998, "hip", "ヒップホップとダンス音楽を、近未来の都会の音に。", "M-flo"],
+["soulout", "SOUL'd OUT", 1999, "hip", "超高速のラップと、独特の掛け声。"],
+["ketsume", "ケツメイシ", 1999, "hip", "レゲエとラップで、別れや友情を歌います。"],
+["orange", "ORANGE RANGE", 2001, "hip", "沖縄発。ラップもロックも混ぜて遊ぶヒット曲の人たち。"],
+["punpee", "PUNPEE", 2002, "hip", "板橋発。映画のような構成のラップと曲作り。"],
+["shonan", "湘南乃風", 2003, "hip", "レゲエを、日本の夏の合唱に変えました。"],
+["creepy", "Creepy Nuts", 2013, "hip", "R-指定のラップと、DJ松永のビート。"],
+["badhop", "BAD HOP", 2014, "hip", "川崎の仲間で大きな会場へ登りつめました。"],
+["loudness", "LOUDNESS", 1981, "v", "日本のヘヴィメタルを世界へ持っていったバンド。"],
+["seikima", "聖飢魔II", 1982, "v", "悪魔の姿で、本格派のヘヴィメタルを茶の間へ。"],
+["kinniku", "筋肉少女帯", 1982, "v", "大槻ケンヂの詞と、技巧派のハードロック。"],
+["ningen", "人間椅子", 1987, "v", "青森出身。怪奇文学と70年代のハードロック。", "人間椅子 (バンド)"],
+["malice", "MALICE MIZER", 1992, "v", "中世のような衣装と演劇で、V系の世界を広げました。"],
+["hide", "hide", 1993, "v", "X JAPANのギタリスト。ソロで電子音とポップを混ぜました。", "Hide"],
+["plastic", "Plastic Tree", 1993, "v", "淡い轟音と、夢の中のような歌。"],
+["mucc", "MUCC", 1997, "v", "茨城発。重い音と昭和の歌の匂い。"],
+["gazette", "the GazettE", 2002, "v", "重さと美しさを両立させた、2000年代V系の代表。", "The GazettE"],
+["miyavi", "MIYAVI", 2002, "v", "指で弾き叩くギターで、世界へ出ました。"],
+["kyary", "きゃりーぱみゅぱみゅ", 2011, "elec", "中田ヤスタカの曲と、原宿の色彩。"],
+["tofu", "tofubeats", 2007, "elec", "神戸発。ネットの音楽文化から出たトラックメイカー。", "Tofubeats"],
+["supercell", "supercell", 2007, "net", "ryoの曲と初音ミクで、ボカロを広く知らせました。", "Supercell"],
+["deco", "DECO*27", 2008, "net", "覚えやすい歌のロックで、長く第一線にいるボカロP。"],
+["eve", "Eve", 2009, "net", "歌い手から作り手へ。アニメの映像とともに広がりました。", "Eve (歌手)"],
+["suda", "須田景凪／バルーン", 2013, "net", "「シャルル」のボカロP。自分の声でも歌います。", "須田景凪"],
+["kafu", "花譜", 2018, "net", "顔を出さない、バーチャルな歌い手。"],
+["ado", "Ado", 2020, "net", "歌い手文化から出て、声色を自在に変える歌手。", "Ado (歌手)"]);
+E.push(["rip", "tempalay", "b", "ユーモアや歌詞の乗せ方に影響を受けたとされます。", "@Tempalay"],
+["yosui", "kinggnu", "b", "常田大希が強い影響を受け、「井上陽水のような歌詞を書きたい」と述べているとされます。", "@常田大希"],
+["yui", "hitsuji", "b", "影響を受けた、尊敬する相手の一人とされます。", "@羊文学"],
+["rebecca", "glay", "a", "TAKUROが80年代に好んで聴いていた日本のバンドに挙げています。", "@GLAY"],
+["mad", "dir", "b", "バンドとして影響を受けた相手の一つとされます。", "@DIR EN GREY"],
+["junsky", "dir", "b", "Dieが中学時代に見て、バンドに興味を持ったとされます。", "@DIR EN GREY"],
+["kinniku", "dir", "b", "薫が中学生のころによく聴いていたとされます。", "@DIR EN GREY"],
+["offcourse", "larc", "b", "歌詞の言葉選びに、尊敬する小田和正の手法を取り入れたとされます。", "@L'Arc〜en〜Ciel"],
+["anzen", "unicorn", "b", "奥田民生が強い影響を受け、敬愛する一人とされます。", "@奥田民生"],
+["bz", "bump", "b", "升秀夫が小学校高学年から聴いていたとされます。", "@BUMP OF CHICKEN"],
+["tm", "bump", "b", "升秀夫が小学校高学年から聴いていたとされます。", "@BUMP OF CHICKEN"],
+["bump", "sekaowa", "b", "Fukaseが影響を受けた相手に挙げているとされます。", "@BUMP OF CHICKEN"],
+["bump", "yuuri", "b", "影響を受けた相手に挙げているとされます。", "@BUMP OF CHICKEN"],
+["anzen", "yuuri", "b", "最も尊敬する歌い手に玉置浩二の名を挙げているとされます。", "@優里"],
+["yosui", "hikaru", "b", "自分の詩と似ていると公言し、受けた影響の大きさを語っているとされます。", "@宇多田ヒカル"],
+["ozaki", "hikaru", "b", "お気に入りの一人に挙げているとされます。", "@宇多田ヒカル"],
+["hibari", "hikaru", "b", "お気に入りの一人に挙げているとされます。", "@宇多田ヒカル"],
+["hamada", "mrchildren", "b", "桜井和寿が影響を受けた一人とされます。", "@桜井和寿"],
+["kai", "mrchildren", "b", "桜井和寿が影響を受けた一人とされます（甲斐よしひろ）。", "@桜井和寿"],
+["okamura", "mrchildren", "b", "桜井和寿が、言葉をリズムに詰め込む手法から強い影響を受けたとされます。", "@岡村靖幸"],
+["anzen", "mrchildren", "b", "桜井和寿が最も尊敬する一人に挙げているとされます。", "@桜井和寿"],
+["nagabuchi", "mrchildren", "b", "桜井和寿が影響を受けた一人とされます。", "@桜井和寿"],
+["ozaki", "mrchildren", "b", "桜井和寿が影響を受けた一人とされます。", "@桜井和寿"],
+["misia", "suchmos", "b", "YONCEが影響を受けた歌手に挙げているとされます。", "@Suchmos"],
+["tmr", "kawatani", "b", "最初に好きになった歌手で、歌手を志すきっかけの一つとされます。", "@川谷絵音"],
+["creephyp", "yorushika", "b", "n-bunaが強い影響を受けたバンドの一つとされます。", "@N-buna"],
+["bluehearts", "mongol", "b", "コピーバンドとして活動していたとされます。", "@MONGOL800"],
+["histan", "mongol", "b", "コピーバンドとして活動していたとされます。", "@MONGOL800"],
+["ellegarden", "oor", "b", "バンドとTakaに多大な影響を与えたとされます。", "@ONE OK ROCK"],
+["rize", "oor", "b", "バンド結成のきっかけとされます。", "@ONE OK ROCK"],
+["histan", "mwam", "b", "音楽性から多大な影響を受けたとされます。", "@MAN WITH A MISSION"],
+["histan", "hawaiian6", "b", "もとはHi-STANDARDのコピーバンドとして結成されたとされます。", "@HAWAIIAN6"],
+["histan", "forty", "b", "高校時代はHi-STANDARDのコピーバンドだったとされます。", "@04 Limited Sazabys"],
+["histan", "nine", "b", "菅原卓郎が敬意を公言しているとされます。", "@Hi-STANDARD"],
+["histan", "tenfeet", "a", "NAOKIが1997年のツアーで知り、3人組の格好よさに惹かれたと語っています。", "", "https://realsound.jp/2022/12/post-1224736.html"],
+["histan", "ken", "p", "横山健が在籍しています。", "@横山健"],
+["histan", "wanima", "p", "Hi-STANDARDの独立レーベルとして始まったPIZZA OF DEATHに、2014年から2017年まで所属しました。", "@WANIMA"],
+["bluehearts", "highlows", "p", "甲本ヒロトと真島昌利が、解散後に始めたバンドです。", "@THE HIGH-LOWS"],
+["highlows", "cromagnons", "p", "甲本ヒロトと真島昌利が、活動休止の後に始めたバンドです。", "@ザ・クロマニヨンズ"],
+["going", "gingnang", "p", "峯田和伸、安孫子真哉、村井守が続けて参加しました。", "@GOING STEADY"],
+["gingnang", "kyuso", "b", "ヤマサキセイヤが大きな影響を受けたとされます。", "@キュウソネコカミ"],
+["mrchildren", "kyuso", "b", "ヨコタシンノスケが大きな影響を受けたとされます。", "@キュウソネコカミ"],
+["ellegarden", "fear", "b", "Soがバンドを始めたきっかけに挙げているとされます。", "@Fear, and Loathing in Las Vegas"],
+["gingnang", "fear", "b", "ドラムを始めたきっかけとされます。", "@Fear, and Loathing in Las Vegas"],
+["hormone", "yabat", "b", "中学時代に好きになり、ギターを独学で始めたとされます。", "@ヤバイTシャツ屋さん"],
+["stalin", "mad", "b", "結成当初の音に影響を感じさせるとされます。", "@THE MAD CAPSULE MARKETS"],
+["boowy", "mad", "b", "結成当初の音に影響を感じさせるとされます。", "@THE MAD CAPSULE MARKETS"],
+["giddra", "dragonash", "a", "降谷建志がZeebraのファーストアルバムを教科書のようにしてラップを作った、とZeebraが語っています。", "", "https://bunshun.jp/articles/-/39642?page=3"],
+["x", "babymetal", "b", "演出や曲に、X JAPANを元にした引用が特に多いとされます。", "@BABYMETAL"],
+["tm", "bz", "a", "松本孝弘が、初期は小室哲哉の影響が大きかったと語っています。", "@B'z"],
+["loudness", "bz", "b", "稲葉浩志が、尊敬する歌い手に二井原実を挙げたことがあるとされます。", "@稲葉浩志"],
+["loudness", "x", "b", "影響を受けた、または敬意を示すバンドの一つとされます。", "@LOUDNESS"],
+["loudness", "spitz", "b", "﨑山龍男が影響を受けた相手の筆頭に樋口宗孝を挙げているとされます。", "@LOUDNESS"],
+["loudness", "saito", "b", "中学・高校時代にコピーバンドをしていたとされます。", "@斉藤和義"],
+["loudness", "plastic", "b", "ナカヤマアキラがギターを始めたきっかけとされます。", "@Plastic Tree"],
+["tm", "dct", "b", "デビュー期の音楽性に影響を与えたとされます。", "@TMNETWORK"],
+["julie", "kubota", "b", "姉2人の影響でよく聴いていたとされます。", "@久保田利伸"],
+["julie", "saito", "b", "自分のルーツの曲に「カサブランカ・ダンディ」を挙げたとされます。", "@斉藤和義"],
+["focru", "yosui", "b", "「帰って来たヨッパライ」を聴き、曲作りを始めるきっかけになったとされます。", "@井上陽水"],
+["takuro", "nagabuchi", "a", "コンサートで歌を聴いて衝撃を受け、音楽の道を志したと語っています。", "@吉田拓郎"],
+["nagabuchi", "fukuyama", "b", "歌詞の面で影響を受けたとされます。", "@福山雅治"],
+["nagabuchi", "yuzu", "b", "岩沢厚治が敬愛する歌い手とされます。", "@ゆず (音楽グループ)"],
+["nagabuchi", "giddra", "b", "Zeebraが影響を受けたとされます。", "@長渕剛"],
+["hamada", "ozaki", "b", "強い影響を受けた一人とされます。", "@尾崎豊"],
+["hamada", "fukuyama", "b", "歌詞の面で影響を受けたとされます。", "@福山雅治"],
+["yosui", "ozaki", "b", "強い影響を受けた一人とされます。", "@尾崎豊"],
+["sada", "ozaki", "b", "強い影響を受けた一人とされます。", "@尾崎豊"],
+["sano", "ozaki", "b", "強い影響を受けた一人とされます。", "@尾崎豊"],
+["anarchy", "ozaki", "b", "強い影響を受けた相手の一つとされます。", "@尾崎豊"],
+["kai", "ozaki", "b", "強い影響を受けた相手の一つとされます。", "@尾崎豊"],
+["spitz", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["hamada", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["takuro", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["ozaki", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["flip", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["ozaken", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["hirai", "aimyon", "b", "音楽的なルーツの一つに挙げているとされます。", "@あいみょん"],
+["yosui", "saito", "b", "中学時代に曲をコピーしていたとされます。", "@斉藤和義"],
+["takuro", "saito", "b", "中学時代に曲をコピーしていたとされます。", "@斉藤和義"],
+["tulip", "saito", "b", "中学時代に曲をコピーしていたとされます。", "@斉藤和義"],
+["offcourse", "saito", "b", "中学時代に曲をコピーしていたとされます。", "@斉藤和義"],
+["yuming", "aiko", "b", "影響を受けた一人とされます。", "@Aiko"],
+["sugar", "aiko", "b", "影響を受けた相手の一つとされます。", "@Aiko"],
+["dct", "aiko", "b", "影響を受けた相手の一つとされます。", "@Aiko"],
+["southern", "aiko", "b", "ファンで、曲をカバーしているとされます。", "@Aiko"],
+["southern", "hirai", "b", "敬意を示す一人とされ、曲もカバーしています。", "@サザンオールスターズ"],
+["southern", "fukuyama", "b", "敬意を示す一人とされます。", "@サザンオールスターズ"],
+["southern", "ayu", "b", "敬意を示す一人とされます。", "@サザンオールスターズ"],
+["southern", "yuzu", "b", "北川悠仁が敬意を示す一人とされます。", "@サザンオールスターズ"],
+["southern", "ringo", "b", "敬意を示す一人とされます。", "@サザンオールスターズ"],
+["arb", "unicorn", "b", "影響を受けた相手の一つとされます。", "@ARB (バンド)"],
+["arb", "bluehearts", "b", "甲本ヒロトと真島昌利が影響を受けたとされます。", "@ARB (バンド)"],
+["arb", "junsky", "b", "影響を受けた相手の一つとされます。", "@ARB (バンド)"],
+["arb", "boowy", "b", "影響を受けた相手の一つとされます。", "@ARB (バンド)"],
+["arb", "fukuyama", "b", "曲の面で影響を受けたビートロックのバンドとされます。", "@福山雅治"],
+["rc", "bluehearts", "b", "甲本ヒロトが忌野清志郎から強い影響を受けたとされます。", "@甲本ヒロト"],
+["carol", "boowy", "b", "氷室京介が解散ライブの映像を見て、バンドを始めたとされます。", "@氷室京介"],
+["carol", "checkers", "b", "藤井フミヤが影響を受けた一人とされます。", "@キャロル (バンド)"],
+["carol", "flowerkuma", "b", "横山剣が影響を受けた一人とされます。", "@キャロル (バンド)"],
+["ringo", "ikimono", "b", "結成前、水野良樹がコピーバンドを組もうとしていたとされます。", "@いきものがかり"],
+["yemon", "remio", "b", "藤巻亮太が、最も影響を受けた相手に吉井和哉を挙げているとされます。", "@レミオロメン"],
+["unicorn", "remio", "b", "曲をコピーした経験が、音楽にはまるきっかけとされます。", "@藤巻亮太"],
+["buck", "remio", "b", "藤巻亮太の憧れで、初めて足を運んだライブとされます。", "@藤巻亮太"],
+["anzen", "sukima", "b", "歌い方を参考にし、一番影響を受けたとされます。", "@スキマスイッチ"],
+["unicorn", "sukima", "b", "2人が共通して大きな影響を受けたのが奥田民生とされます。", "@スキマスイッチ"],
+["unicorn", "macaroni", "b", "影響を受けたバンドの一つとされます。", "@UNICORN"],
+["unicorn", "mongol", "b", "影響を受けたバンドの一つとされます。", "@UNICORN"],
+["unicorn", "tric", "b", "和唱が影響を受けたとされます。", "@UNICORN"],
+["denki", "orange", "b", "影響を受けた相手の筆頭に挙げているとされます。", "@ORANGE RANGE"],
+["rize", "orange", "b", "ステージの面で、JESSEから影響を受けたとされます。", "@ORANGE RANGE"],
+["mrchildren", "orange", "b", "作詞の面で、桜井和寿から影響を受けたとされます。", "@ORANGE RANGE"],
+["orange", "myhair", "b", "ギターを始めたきっかけとされます。", "@My Hair is Bad"],
+["orange", "omoi", "b", "ドラムを始めたきっかけとされます。", "@Omoinotake"],
+["histan", "omoi", "b", "音楽のルーツの一つに挙げているとされます。", "@Omoinotake"],
+["mongol", "omoi", "b", "音楽のルーツの一つに挙げているとされます。", "@Omoinotake"],
+["hawaiian6", "omoi", "b", "音楽のルーツの一つに挙げているとされます。", "@Omoinotake"],
+["gingnang", "omoi", "b", "音楽のルーツの一つに挙げているとされます。", "@Omoinotake"],
+["giddra", "creepy", "b", "R-指定が強い影響を受けたとされます。", "@R-指定 (ラッパー)"],
+["rhymester", "creepy", "b", "R-指定が「グレイゾーン」を聴いて、歌詞を書き始めたとされます。", "@R-指定 (ラッパー)"],
+["soulout", "creepy", "b", "R-指定がヒップホップを聴き始めた入り口とされます。", "@R-指定 (ラッパー)"],
+["ajikan", "creepy", "b", "R-指定が影響を受けた日本のロックバンドとされます。", "@R-指定 (ラッパー)"],
+["originallove", "flip", "b", "小山田圭吾と小沢健二がデビュー前からのファンだったとされます。", "@Original Love"],
+["tomobe", "sano", "b", "影響を受けた一人とされます。", "@友部正人"],
+["tomobe", "bluehearts", "b", "真島昌利が影響を受けたとされます。", "@友部正人"],
+["tomobe", "nagabuchi", "b", "影響を受けた一人とされます。", "@友部正人"],
+["hirasawa", "aimer", "b", "10代の終わりに出会い、最も敬愛する音楽家に挙げているとされます。", "@Aimer"],
+["hikaru", "aimer", "b", "声色を真似て家で歌っていたとされます。", "@Aimer"],
+["ringo", "aimer", "b", "声色を真似て家で歌っていたとされます。", "@Aimer"],
+["ringo", "ado", "a", "「歌い方や表現の仕方をリスペクトしている」と語っています。", "@Ado"],
+["grapevine", "unison", "b", "斎藤宏介が大ファンで、コピーバンドを組んでいたとされます。", "@GRAPEVINE"],
+["yuzu", "creephyp", "b", "尾崎世界観が音楽を始めたきっかけとされます。", "@尾崎世界観"],
+["bump", "creephyp", "b", "尾崎世界観がバンドを始めたきっかけとされます。", "@尾崎世界観"],
+["anzen", "mrsga", "b", "大森元貴が、強い影響を受けた歌い手に玉置浩二を挙げているとされます。", "@大森元貴"],
+["yuzu", "deco", "b", "影響を受けた相手の一つとされます。", "@DECO*27"],
+["bump", "deco", "b", "影響を受けた相手の一つとされます。", "@DECO*27"],
+["bump", "shishamo", "b", "物語のある歌詞に、強い影響を受けたとされます。", "@SHISHAMO"],
+["perfume", "kyary", "b", "本人が、中田ヤスタカの作る曲から影響を受けたとされます。", "@きゃりーぱみゅぱみゅ"],
+["rc", "judy", "b", "YUKIが忌野清志郎から大きな影響を受けたとされます。", "@YUKI (歌手)"],
+["miyuki", "frederic", "b", "両親が聴いていた曲から影響を受けたとされます。", "@フレデリック (バンド)"],
+["frederic", "suda", "b", "尊敬する音楽家に挙げているとされます。", "@須田景凪"],
+["bump", "eve", "b", "小学生のときにCDを買い、音楽を楽しむきっかけになったとされます。", "@Eve (歌手)"],
+["chat", "eve", "b", "好んで聴いていたバンドの一つとされます。", "@Eve (歌手)"],
+["ajikan", "eve", "b", "影響を公言しているとされます。", "@ASIAN KUNG-FU GENERATION"],
+["soutaisei", "eve", "b", "好んで聴いていたバンドの一つとされます。", "@Eve (歌手)"],
+["ajikan", "keytalk", "b", "影響を公言しているとされます。", "@ASIAN KUNG-FU GENERATION"],
+["hide", "miyavi", "b", "特に思い入れの強いギタリストで、姿勢も学んだと語っているとされます。", "@MIYAVI"],
+["boowy", "miyavi", "b", "影響を受けたギタリストに布袋寅泰を挙げているとされます。", "@MIYAVI"],
+["x", "hide", "p", "hideがギタリストとして在籍しました。", "@Hide"],
+["rad", "kafu", "b", "影響を受けた相手の一つとされます。", "@花譜"],
+["okamura", "suga", "b", "尊敬する音楽家に挙げているとされます。", "@スガシカオ"],
+["anzen", "suga", "b", "尊敬する音楽家に挙げているとされます。", "@スガシカオ"],
+["sano", "suga", "b", "尊敬する音楽家に挙げているとされます。", "@スガシカオ"],
+["sada", "shonan", "b", "さだまさしの影響で、フォークも好んで聴いているとされます。", "@さだまさし"],
+["aiko", "higedan", "b", "ブラックミュージックを土台にしたJ-POPとして、藤原聡が注目したと紹介されています。", "", "https://ticketjam.jp/magazine/music/japan-rock/20232"],
+["lunasea", "tenfeet", "b", "TAKUMAが最初はドラマーとしてコピーしていたとされます。", "@10-FEET"],
+["tm", "amuro", "p", "小室哲哉が「CAN YOU CELEBRATE?」などを作り、プロデュースしました。", "@安室奈美恵"],
+["makihara", "smap", "p", "「世界に一つだけの花」を作詞作曲しました。", "@SMAP"],
+["suga", "smap", "p", "「夜空ノムコウ」の作詞を手がけました。", "@スガシカオ"],
+["yuming", "seiko", "p", "呉田軽穂の名で「赤いスイートピー」などを作曲しました。", "@松田聖子"],
+["happy", "seiko", "p", "松本隆が「赤いスイートピー」などの作詞を手がけました。", "@松田聖子"],
+["yosui", "akina", "p", "「飾りじゃないのよ涙は」を作詞作曲しました。", "@井上陽水"],
+["ymo", "sheena", "p", "メンバーの協力で、「ユー・メイ・ドリーム」の入ったアルバム「真空パック」を作りました。", "@シーナ&ザ・ロケッツ"],
+["yemon", "bish", "p", "吉井和哉が最後のシングル「Bye-Bye Show」を作詞作曲しました。", "@BiSH"],
+["histan", "husking", "p", "Hi-STANDARDと同じ、PIZZA OF DEATHから作品を出しました。", "@HUSKING BEE"],
+["histan", "snail", "m", "英語詞のメロディックパンクが広まった波の中で、スカを混ぜて続いた音です。", "", ""],
+["histan", "ellegarden", "m", "英語詞と速いビートのメロディックパンクを、次の年代のギターロックへつないだ音です。", "", ""],
+["histan", "brahman", "m", "同じ90年代のメロディックパンクの場から、民族音楽を混ぜて分かれた音です。", "", ""],
+["rize", "sim", "m", "ラップとヘヴィなギターの混ぜ方を、レゲエとラウドロックで更新した音です。", "", ""],
+["dragonash", "uver", "m", "ロックにラップと電子音を重ねる作りが近い音です。", "", ""],
+["ellegarden", "coldrain", "m", "英語詞で歌うロックを、さらに重い方向へ進めた音です。", "", ""],
+["rc", "sambo", "m", "ソウルの熱と日本語の語りを合わせる作りが近い音です。", "", ""],
+["rc", "ulfuls", "m", "ソウルを日本語と笑いで鳴らす作りが近い音です。", "", ""],
+["bluehearts", "going", "m", "短く速い演奏に、まっすぐな日本語を乗せる作りが近い音です。", "", ""],
+["laughin", "histan", "m", "自主制作でパンクを広めた、日本の先行世代です。", "", ""],
+["inu", "shonen", "m", "80年前後の関西のパンクの場から続く流れです。", "", ""],
+["numbergirl", "backhorn", "m", "切り裂くギターと叫ぶ日本語の組み合わせが近い音です。", "", ""],
+["ito", "scha", "m", "日本語でラップを乗せる試みの、次の世代です。", "", ""],
+["scha", "rip", "m", "日常の言葉と軽い掛け合いの作りが近い音です。", "", ""],
+["rhymester", "kick", "m", "韻の技をポップスの形へ広げた、次の世代です。", "", ""],
+["giddra", "ozro", "m", "硬い韻と、地元や現実を語る作りが近い音です。", "", ""],
+["buddha", "punpee", "m", "英語の響きと言葉遊びを混ぜる作りが近い音です。", "", ""],
+["giddra", "badhop", "m", "硬い韻と、現実を語るラップの流れの先にある音です。", "", ""],
+["kubota", "misia", "m", "ソウルの歌い回しを日本語へ移す流れの先にある音です。", "", ""],
+["kubota", "mflo", "m", "R&Bとヒップホップをポップスに混ぜる流れの先にある音です。", "", ""],
+["tatsuro", "kirinji", "m", "凝った和音のシティポップを受け継ぐ音です。", "", ""],
+["fish", "cero", "m", "浮遊するリズムと日本語の歌の合わせ方が近い音です。", "", ""],
+["kirinji", "nakamurakaho", "m", "凝った和音に、話すような日本語を乗せる作りが近い音です。", "", ""],
+["skapara", "kemuri", "m", "スカの管楽器を日本に根づかせた先行世代です。", "", ""],
+["momoe", "akina", "m", "影のある歌謡曲の歌い手という流れで続きます。", "", ""],
+["pinklady", "morning", "m", "振り付けごと覚える歌謡曲の流れで続きます。", "", ""],
+["morning", "akb", "m", "大人数で入れ替わるアイドルの形で続きます。", "", ""],
+["deadend", "malice", "m", "暗い美しさを作り込むロックの流れで続きます。", "", ""],
+["lunasea", "gazette", "m", "重さと美しさを合わせるV系の流れで続きます。", "", ""],
+["buck", "mucc", "m", "暗いロックに昭和の歌の匂いを混ぜる流れで続きます。", "", ""],
+["supercell", "wowaka", "m", "初音ミクの歌を広く知らせた波の、すぐ後に続く音です。", "", ""],
+["supercell", "yoasobi", "m", "物語を曲にする、ネット発の作りが近い音です。", "", ""],
+["perfume", "tofu", "m", "電子音の踊れるポップスを、ネット世代の感覚で続けた音です。", "", ""],
+["mrchildren", "backnumber", "m", "恋の細部を大きなメロディで歌う、バンドのポップスの流れです。", "", ""],
+["bluehearts", "beaver", "m", "まっすぐな日本語を歌うロックの流れです。", "", ""],
+["yuzu", "kobukuro", "m", "路上の弾き語りから出た2人組の流れです。", "", ""],
+["happy", "nakamura", "m", "日本語をロックにどう乗せるかを、宅録で問い直した音です。", "", ""],
+["happy", "orisaka", "m", "日本語の古い歌とロックやジャズを結ぶ流れです。", "", ""],
+["loudness", "seikima", "m", "日本のヘヴィメタルの、同じ時代の流れです。", "", ""],
+["muraha", "tmge", "m", "荒いロックンロールを日本語で鳴らす流れの先にある音です。", "", ""],
+["roosters", "tmge", "m", "鋭いビートとガレージの荒さが近い音です。", "", ""],
+["judy", "lisa", "m", "勢いのあるバンドの音に、高く明るい歌を乗せる作りが近い音です。", "", ""]);
+const GN=["メロディックパンク", "パンク", "ハードコア", "スカ・レゲエ", "ミクスチャー", "ラウドロック", "ヘヴィメタル", "ハードロック", "オルタナ", "インディーロック", "シューゲイザー", "ポストロック", "エモ", "パワーポップ", "ガレージ", "ロックンロール", "ブルース", "グラムロック", "サイケデリック", "プログレ", "ニューウェイヴ", "ビートロック", "ゴシック", "テクノポップ", "テクノ・ハウス", "エレクトロニカ", "ポップス", "ヒップホップ", "R&B・ソウル", "ファンク", "ジャズ", "シティポップ", "渋谷系", "フォーク", "ニューミュージック", "歌謡曲", "ボカロ", "アニソン", "実験音楽"],GT={"takada": [16, 33], "okaba": [33, 34], "takuro": [26, 28, 33, 34], "tomobe": [33], "miyuki": [34], "jacks": [18, 33], "happy": [18, 33], "ohtaki": [26, 31], "hosono": [23, 25, 26, 30], "yuming": [26, 31, 33, 34], "rc": [1, 17, 28, 33], "sugar": [26, 28, 29, 31], "yano": [23, 26, 30, 31, 34], "tatsuro": [28, 30, 31, 34], "southern": [3, 8, 16, 26, 28, 29, 33, 35], "ymo": [23, 26], "hirasawa": [19, 20, 23, 25, 26], "inu": [1, 38], "stalin": [1, 2, 7], "boowy": [1, 20, 21], "elekashi": [8, 16, 26], "derlanger": [1, 6, 7, 8, 22], "deadend": [1, 6, 17, 19, 22], "pizz": [9, 24, 26, 32], "bluehearts": [1, 15], "buck": [1, 8, 11, 20, 21, 22, 25], "x": [6, 17], "unicorn": [8, 19, 20, 26], "butchers": [2, 8, 9, 12, 38], "flip": [9, 26, 32], "fish": [3, 8, 10, 18, 25, 26, 32], "spitz": [8, 13, 26], "eastern": [1], "scha": [27], "glay": [7, 21, 26], "mrchildren": [26], "lunasea": [7, 8], "denki": [24, 27], "pillows": [8, 26], "yura": [18], "yemon": [7, 17, 19, 26, 29], "rhymester": [27], "bjc": [1, 8, 14, 20], "larc": [1, 7, 8, 20, 26], "tmge": [1, 14, 15, 16], "kuroyume": [1, 5], "judy": [0, 1], "sunny": [14, 32, 33], "cornelius": [10, 25, 26, 32, 38], "ozaken": [25, 26, 28, 30, 32], "sbd": [29], "harakami": [24, 25], "numbergirl": [1, 2, 8, 9, 20], "supercar": [8, 10, 25], "quruli": [8, 26], "bump": [8, 9, 26], "ajikan": [8, 9, 13], "ringo": [8, 26, 30], "hikaru": [8, 24, 25, 26, 28], "perfume": [20, 23, 24, 25, 26, 35], "fuji": [26, 8], "chat": [9, 26], "artschool": [8, 9, 13, 20], "hoshino": [24, 26, 33], "rad": [1, 9, 20, 26, 27, 33], "bbb": [8, 20], "shigure": [2, 9, 11, 19], "zazen": [8, 9, 11, 25], "jihen": [30, 38], "nine": [1, 2, 6, 9, 12, 26], "sakanaction": [24], "kinoko": [8, 9, 10, 26], "kanaboon": [26, 8], "yonezu": [26, 36], "wowaka": [36, 8], "gezan": [8], "kawatani": [26, 8], "kitani": [8, 26, 36], "kaneko": [8, 9, 33], "hitsuji": [8], "suchmos": [8, 26, 27, 28, 30], "tempalay": [9, 10, 18, 26, 38], "kinggnu": [8, 23, 25, 26, 28], "yorushika": [26, 36, 8], "zutomayo": [26, 29], "yoasobi": [25, 26, 36, 23], "vaundy": [26], "kaze": [26, 28, 30, 35], "dios": [26, 27], "dir": [5, 6, 19, 22, 38], "yosui": [33], "haino": [38, 18], "murashita": [33, 34], "akina": [35, 26], "boredoms": [38, 18], "arai": [25, 37], "amazarashi": [8, 33], "focru": [33], "sada": [33, 34], "nagabuchi": [33], "orisaka": [33], "tulip": [26, 34], "offcourse": [26, 33], "kai": [], "hamada": [15, 26], "alfee": [7, 19, 33], "anzen": [33], "sano": [15, 26, 27], "tm": [1, 7, 19, 24, 26, 29], "ozaki": [33], "rebecca": [20], "okamura": [28, 29], "kubota": [26, 27, 28, 29], "dct": [26, 28, 30], "bz": [7, 16, 24, 26], "ulfuls": [15, 26, 29], "makihara": [26], "fukuyama": [8, 15, 26], "zard": [26], "saito": [33], "tmr": [26, 23], "yuzu": [26, 33], "cocco": [8, 26], "suga": [26, 28, 29, 30], "ayu": [24, 25, 26], "aiko": [26, 28], "misia": [26, 28], "hirai": [26, 28], "kobukuro": [26, 33], "ikimono": [26], "sukima": [26], "remio": [26], "superfly": [26], "backnumber": [26], "yui": [33, 26], "sekaowa": [9, 24, 26, 30], "lisa": [0, 1, 26, 37], "aimer": [26], "higedan": [26, 28], "macaroni": [7, 13, 18, 26, 28], "mrsga": [], "aimyon": [26], "yuuri": [26], "hibari": [30, 35], "julie": [26, 35], "momoe": [26, 35], "pinklady": [26, 29, 35], "seiko": [26, 30, 35], "checkers": [15, 26, 28], "smap": [24, 26], "amuro": [24, 26, 28, 29], "morning": [26], "arashi": [26, 27, 28], "akb": [26], "babymetal": [5, 6, 24, 26], "bish": [1], "muraha": [15, 16], "carol": [15, 16], "arb": [1, 7, 8, 16, 17, 21, 26], "starclub": [1], "sheena": [1, 15, 20], "anarchy": [1], "roosters": [15, 1, 14, 16, 20], "junsky": [1, 8, 13, 26], "shonen": [0, 1, 8], "laughin": [1, 2], "highlows": [1, 15], "going": [0, 1, 2], "gingnang": [0, 1, 8], "cromagnons": [1], "mad": [0, 1, 2, 4], "histan": [0, 1, 2, 8], "husking": [0, 1, 2, 8, 12, 13, 26], "brahman": [1, 2, 0], "kemuri": [3, 0], "snail": [0, 1, 2, 3], "dragonash": [1, 4, 8, 27], "tenfeet": [0, 1, 3, 6, 8, 9, 13, 27, 30, 4], "rize": [1, 2, 4, 5, 8], "hawaiian6": [0, 1, 2, 8, 12], "ellegarden": [0, 1, 8], "mongol": [0, 1, 2, 15], "hormone": [0, 1, 2, 4, 5, 29], "ken": [0, 1, 2], "sim": [1, 2, 3, 5, 8], "oor": [0, 1, 2, 8, 12, 13], "coldrain": [2, 5, 8, 12, 19], "fear": [2, 5, 6, 8, 9, 12, 24], "forty": [0, 1, 4, 12, 13, 26], "kyuso": [1, 24], "mwam": [0, 1, 5, 8, 26, 27], "wanima": [0, 1, 2, 3], "yabat": [0, 2, 26], "grapevine": [8, 16], "syrup": [8], "tric": [8, 28], "nakamura": [26, 8], "backhorn": [5, 8, 9, 26], "mono": [8, 11, 25], "toe": [11, 19, 27, 28], "sambo": [0, 1, 8, 28, 29], "uver": [4, 8], "creephyp": [9], "unison": [26, 8, 13], "beaver": [8], "soutaisei": [8, 23, 26], "myhair": [8, 12], "frederic": [8, 20], "keytalk": [7, 11, 13, 24, 26], "shishamo": [1, 8, 26], "flowerkuma": [26, 28], "kirinji": [26, 31], "cero": [28, 30], "omoi": [28, 30], "nakamurakaho": [26, 28, 29, 30], "originallove": [15, 24, 26, 27, 28, 30], "skapara": [3, 30], "ito": [], "buddha": [27], "giddra": [27], "rip": [27], "nujabes": [27], "ozro": [27], "kick": [27], "bluehrb": [27], "mflo": [26, 27, 28, 30], "soulout": [27, 28, 29], "ketsume": [3, 26, 27], "orange": [4, 26, 27], "punpee": [27], "shonan": [3], "creepy": [27, 37], "badhop": [27], "loudness": [6, 7], "seikima": [6, 7], "kinniku": [7], "ningen": [6, 7, 18, 19, 22, 33], "malice": [22, 23], "hide": [6, 7, 8], "plastic": [5, 8, 10, 14, 20, 26], "mucc": [5, 7, 8, 9], "gazette": [4, 8], "miyavi": [4, 8], "kyary": [3, 23, 26], "tofu": [24, 27], "supercell": [36, 26], "deco": [36], "eve": [26, 36, 8], "suda": [26, 36, 8], "kafu": [36], "ado": [36, 26]},SG={"takada": ["自転車にのって", "vQeLdFJIPck"], "okaba": ["山谷ブルース"], "takuro": ["結婚しようよ", "iKhdsHs-_-g"], "tomobe": ["一本道"], "miyuki": ["糸", "78UwqbJnI18"], "jacks": ["からっぽの世界"], "happy": ["風をあつめて"], "ohtaki": ["君は天然色", "L-hyY-1luHs"], "hosono": ["恋は桃色", "aYuIRxm0Zas"], "yuming": ["春よ、来い", "qX7pFYH9O04"], "rc": ["雨あがりの夜空に", "cHehR50TaOo"], "sugar": ["DOWN TOWN", "n0MHGGN6CFE"], "yano": ["ひとつだけ", "hD_3jybMGzE"], "tatsuro": ["クリスマス・イブ", "1-xwxyHOyVw"], "southern": ["TSUNAMI", "xRyL5BPOWfE"], "ymo": ["RYDEEN", "Yxep-gS-Btg"], "hirasawa": ["パレード"], "inu": ["メシ喰うな!"], "stalin": ["ロマンチスト"], "boowy": ["B・BLUE", "o9JPmc4paqw"], "elekashi": ["今宵の月のように", "0melyLHqP-s"], "derlanger": ["DARLIN'", "Bch4nIkQ9KI"], "deadend": ["So Sweet So Lonely"], "pizz": ["東京は夜の七時", "3d0ejbGvwJ4"], "bluehearts": ["リンダリンダ", "RYC71PAuIKE"], "buck": ["悪の華", "141ZqBy_OGI"], "x": ["紅", "ZHTKtH5hSTU"], "unicorn": ["すばらしい日々", "UA33zQ-DY1w"], "butchers": ["7月", "0AY3efVRT7Q"], "flip": ["恋とマシンガン", "bJxajh5XOgE"], "fish": ["ナイトクルージング"], "spitz": ["チェリー", "Eze6-eHmtJg"], "eastern": ["夏の日の午後", "dipewaG9hxs"], "scha": ["今夜はブギー・バック", "6lKTQbrM9RI"], "glay": ["HOWEVER", "gPcPseeICjs"], "mrchildren": ["innocent world", "rfVhsgCqG0I"], "lunasea": ["ROSIER", "DRLkiX-NZzE"], "denki": ["Shangri-La", "auh-v9R64r0"], "pillows": ["ストレンジカメレオン", "qLPCQlWT-4Y"], "yura": ["ゆらゆら帝国で考え中", "uhz-B2NJ4n8"], "yemon": ["JAM", "DN9ZvzLo4Qk"], "rhymester": ["B-BOYイズム", "9fZTt57a9Yw"], "bjc": ["赤いタンバリン", "0jtL2ZXBxWQ"], "larc": ["HONEY", "WmM-KTcG3QY"], "tmge": ["世界の終わり", "PImjio4EPgw"], "kuroyume": ["少年", "uX4UwEM11Bc"], "judy": ["そばかす", "ewphY7jULL0"], "sunny": ["青春狂走曲", "0pYh4Tq1Eh8"], "cornelius": ["Star Fruits Surf Rider", "C4EddUE80m0"], "ozaken": ["ラブリー", "HDKCaTaJkB4"], "sbd": ["サヨナラCOLOR", "qFDbANtxLfU"], "harakami": ["joy", "-lEQJAAUVog"], "numbergirl": ["透明少女", "SUAnU1A38ec"], "supercar": ["YUMEGIWA LAST BOY", "n_Hxf6SmiWY"], "quruli": ["ばらの花", "baNgL0jFkAs"], "bump": ["天体観測", "j7CDb610Bg0"], "ajikan": ["リライト", "cr8magEp0Ho"], "ringo": ["丸ノ内サディスティック", "4tlUwgtgdZA"], "hikaru": ["First Love", "o1sUaVJUeB0"], "perfume": ["ポリリズム", "KbiSxunJatM"], "fuji": ["若者のすべて", "IPBXepn5jTA"], "chat": ["シャングリラ", "NEb9MTNk3y4"], "artschool": ["あと10秒で"], "hoshino": ["恋", "jhOVibLEDhA"], "rad": ["前前前世", "PDSkFeMVNFs"], "bbb": ["ELECTRIC SUMMER", "baVH_BFtQXU"], "shigure": ["Telecastic fake show", "lqYCMxhgeSU"], "zazen": ["HIMITSU GIRL'S TOP SECRET", "2AB12Af4_ks"], "jihen": ["群青日和", "gD2mhJ3ByGQ"], "nine": ["Black Market Blues", "mNFHg5vQ2pU"], "sakanaction": ["新宝島", "LIlZCmETvsY"], "kinoko": ["クロノスタシス", "cCx4I4Fk5FE"], "kanaboon": ["シルエット", "ZFoJYI7Q4iA"], "yonezu": ["Lemon", "SX_ViT4Ra7k"], "wowaka": ["ワールズエンド・ダンスホール", "ZB75e7vzX0I"], "gezan": ["DNA", "LeAXfBYbJz8"], "kawatani": ["私以外私じゃないの", "Ae6gQmhaMn4"], "kitani": ["青のすみか", "zuoVd2QNxJo"], "kaneko": ["光の方へ", "cE7-jDEKtE4"], "hitsuji": ["more than words", "kGY6N9DL4Jw"], "suchmos": ["STAY TUNE", "O4ko0ZcjYGE"], "tempalay": ["どうしよう", "Is-jmLd2Vu0"], "kinggnu": ["白日", "ony539T074w"], "yorushika": ["ただ君に晴れ", "-VKIqrvVOpo"], "zutomayo": ["秒針を噛む", "GJI4Gv7NbmE"], "yoasobi": ["夜に駆ける", "x8VYWazR5mE"], "vaundy": ["怪獣の花唄", "UM9XNpgrqVk"], "kaze": ["何なんw", "Nt6ZwuVzOS4"], "dios": ["逃避行", "a9PeA1QAptA"], "dir": ["朔-saku-", "48pbrKtb9PY"], "yosui": ["少年時代"], "haino": ["ここ"], "murashita": ["初恋", "u2iErecCC4c"], "akina": ["DESIRE -情熱-", "kbL0rw5R27g"], "boredoms": ["Super Are"], "arai": ["覚醒都市", "Wkn_uKiVT80"], "amazarashi": ["季節は次々死んでいく", "wtJcLWeY114"], "focru": ["帰って来たヨッパライ", "9uuKAjfvUI8"], "sada": ["北の国から", "cGAdQ2INxeo"], "nagabuchi": ["とんぼ", "jIe5GtVhD0k"], "orisaka": ["朝顔", "tZs7LDOxRes"], "tulip": ["心の旅"], "offcourse": ["さよなら"], "kai": ["HERO（ヒーローになる時、それは今）"], "hamada": ["もうひとつの土曜日", "ZXhDTCKH3qM"], "alfee": ["星空のディスタンス", "JWlQzSkV-Lg"], "anzen": ["ワインレッドの心", "kdksI3--M_g"], "sano": ["SOMEDAY", "n7XYTaKVcSg"], "tm": ["Get Wild", "r107W1YXrSM"], "ozaki": ["I LOVE YOU", "EPUtO0gNHPA"], "rebecca": ["フレンズ", "0AlITEvgs1Y"], "okamura": ["だいすき", "LRrtKoMDNpo"], "kubota": ["LA・LA・LA LOVE SONG", "YZ6wH-MqZvM"], "dct": ["未来予想図II", "AYhxRUJxQYM"], "bz": ["ultra soul", "OxnzZqisYTg"], "ulfuls": ["ガッツだぜ!!", "ATU0gXzMsLw"], "makihara": ["どんなときも。", "b88pxLpMZKk"], "fukuyama": ["桜坂", "AGYJ6jeu3p8"], "zard": ["負けないで", "_4DJkOUU648"], "saito": ["歩いて帰ろう", "g_VMBjjOjvY"], "tmr": ["WHITE BREATH", "Xnws-1Oz4kM"], "yuzu": ["夏色", "hhDzDL9Y2Lo"], "cocco": ["強く儚い者たち", "CjNxOaANplU"], "suga": ["Progress", "Aw3l547PNP4"], "ayu": ["SEASONS"], "aiko": ["カブトムシ", "wp2U40KI63A"], "misia": ["Everything", "aHIR33pOUv0"], "hirai": ["瞳をとじて", "EqVoCfSwfUY"], "kobukuro": ["蕾", "WPH1BLHKOJE"], "ikimono": ["ありがとう", "VZBU8LvZ91Q"], "sukima": ["全力少年", "IvDTkTKi5pA"], "remio": ["粉雪", "1wxTksLZ1Mw"], "superfly": ["愛をこめて花束を", "gU5oN0KVofU"], "backnumber": ["水平線", "iqEr3P78fz8"], "yui": ["CHE.R.RY", "GFSxfxxwhIU"], "sekaowa": ["RPG", "Mi9uNu35Gmk"], "lisa": ["紅蓮華", "x1FV6IrjZCY"], "aimer": ["残響散歌", "bnzPJhW9XQg"], "higedan": ["Pretender", "TQ8WlA2GXbk"], "macaroni": ["なんでもないよ、", "2k21MgVKg4o"], "mrsga": ["ライラック", "QjrkrVmC-8M"], "aimyon": ["マリーゴールド", "0xSiBpUdW4E"], "yuuri": ["ドライフラワー", "kzZ6KXDM1RI"], "hibari": ["川の流れのように", "tr9V1V2eyfY"], "julie": ["勝手にしやがれ", "MDPasHSoGjY"], "momoe": ["プレイバックPart2", "nSX0OCERPiE"], "pinklady": ["UFO", "qSJ2mAiBPnE"], "seiko": ["赤いスイートピー"], "checkers": ["涙のリクエスト", "N7MHXbsT3J4"], "smap": ["世界に一つだけの花"], "amuro": ["CAN YOU CELEBRATE?"], "morning": ["LOVEマシーン", "6A7j6eryPV4"], "arashi": ["Love so sweet", "EAgACSowE5k"], "akb": ["恋するフォーチュンクッキー", "dFf4AgBNR1E"], "babymetal": ["ギミチョコ!!", "WIKqgE4BwAY"], "bish": ["オーケストラ", "_RRbVhobb9o"], "muraha": ["くたびれて"], "carol": ["ファンキー・モンキー・ベイビー"], "arb": ["魂こがして"], "starclub": ["HELLO NEW PUNKS", "ZMeeaF20qrE"], "sheena": ["ユー・メイ・ドリーム"], "anarchy": ["ノット・サティスファイド", "z0Ii20ZFYr0"], "roosters": ["ロージー", "IfRkXBFfocI"], "junsky": ["歩いていこう", "4oVVu72Hhho"], "shonen": ["Twist Barbie"], "laughin": ["GET THE GLORY", "P3GaMooMuBo"], "highlows": ["日曜日よりの使者", "PcC4AAF4bno"], "going": ["銀河鉄道の夜", "PUAHVlgzPAM"], "gingnang": ["BABY BABY", "S-zQJFRX5Fg"], "cromagnons": ["タリホー", "l5FYVmqNwQQ"], "mad": ["PULSE"], "histan": ["STAY GOLD", "scqDV8X5-Xk"], "husking": ["WALK", "7dIUywdTlVo"], "brahman": ["SEE OFF", "8s6zvaCGd_8"], "kemuri": ["PMA (Positive Mental Attitude)", "U7EPIuFIQrU"], "snail": ["MIND YOUR STEP!", "kjHLmsaynjw"], "dragonash": ["Fantasista", "7MEsNC-MdRE"], "tenfeet": ["第ゼロ感", "EsJGbHJyXYc"], "rize": ["カミナリ", "5bHFJS4ZWzw"], "hawaiian6": ["MAGIC", "U3jVxnbc8Do"], "ellegarden": ["ジターバグ", "JAnJd5beYJg"], "mongol": ["小さな恋のうた", "JoJ6lnF07U4"], "hormone": ["恋のメガラバ", "mQAYLxAIerE"], "ken": ["Punk Rock Dream", "RdejhJmtqdQ"], "sim": ["KiLLiNG ME", "vyUMYYc8lxU"], "oor": ["完全感覚Dreamer", "NWDAjOsTYC8"], "coldrain": ["The Revelation", "ZxC8Alb22jc"], "fear": ["Let Me Hear"], "forty": ["swim", "447cO8LTq9A"], "kyuso": ["ビビった", "L9ky6jZYB-8"], "mwam": ["FLY AGAIN", "1QEKNvw4DPU"], "wanima": ["やってみよう"], "yabat": ["あつまれ!パーティーピーポー", "J5oytYDMWHA"], "grapevine": ["スロウ", "gP7FfXkD4u0"], "syrup": ["Reborn", "QvrEyJ2bBQ4"], "tric": ["Raspberry", "2ikfjeIhuLI"], "nakamura": ["犬と猫", "pPnsYZJeIGY"], "backhorn": ["コバルトブルー", "yf_xwI865gg"], "mono": ["Ashes in the Snow", "TU8k3GGWaKM"], "toe": ["グッドバイ", "e1pZIfretEs"], "sambo": ["世界はそれを愛と呼ぶんだぜ", "izlKehxIEcA"], "uver": ["CORE PRIDE", "UjPcAeF9-zc"], "creephyp": ["イト"], "unison": ["シュガーソングとビターステップ", "ERLEeGVWYxg"], "beaver": ["人として", "5cvXmuuC1GI"], "soutaisei": ["LOVEずっきゅん", "nFG4oQE1Et8"], "myhair": ["真赤", "QUSWCrWul_8"], "frederic": ["オドループ", "PCp2iXA1uLE"], "keytalk": ["MONSTER DANCE", "6UcKZlDcZO4"], "shishamo": ["明日も", "zhCtzmDWsN0"], "flowerkuma": ["タイガー&ドラゴン", "UAcL_9gMFaw"], "kirinji": ["エイリアンズ", "w05Q_aZKkFw"], "cero": ["Summer Soul", "lfETQNfBAD4"], "omoi": ["幾億光年", "P7bVX6fJfCg"], "nakamurakaho": ["きっとね!", "DGmQRSUuKFY"], "originallove": ["接吻", "UtersUTYMbE"], "skapara": ["美しく燃える森", "yxYRJEeN6Gg"], "ito": ["東京ブロンクス"], "buddha": ["人間発電所"], "giddra": ["公開処刑"], "rip": ["楽園ベイベー", "mq9dl6hw_yk"], "nujabes": ["Feather", "hQ5x8pHoIPA"], "ozro": ["AREA AREA", "GhUxiBp4aYo"], "kick": ["マルシェ"], "bluehrb": ["未来は俺等の手の中", "u5KV0B0teIA"], "mflo": ["come again", "RNBiaZbFGII"], "soulout": ["ウェカピポ", "2IZbzRj3CJk"], "ketsume": ["さくら", "8-to3z5LboE"], "orange": ["花", "iYkg90hDInc"], "punpee": ["タイムマシーンにのって", "_fw8ftcQ1Lo"], "shonan": ["純恋歌", "YQSS7SgGia8"], "creepy": ["Bling-Bang-Bang-Born", "mLW35YMzELE"], "badhop": ["Kawasaki Drift", "I4t8Fuk-SCQ"], "loudness": ["CRAZY NIGHTS"], "seikima": ["蝋人形の館"], "kinniku": ["日本印度化計画", "HUmyY2i8Jro"], "ningen": ["無情のスキャット", "CbI79e5iZKs"], "malice": ["月下の夜想曲", "L0_fUEOz3dY"], "hide": ["ピンク スパイダー"], "plastic": ["メランコリック"], "mucc": ["ファズ", "LwYOBoB1d3Y"], "gazette": ["Filth in the beauty"], "miyavi": ["WHAT'S MY NAME?", "TbwjeOcmtGg"], "kyary": ["つけまつける", "NLy4cvRx7Vc"], "tofu": ["水星", "NOjmN-ZHlBQ"], "supercell": ["メルト", "XRymkHlMB-k"], "deco": ["ヴァンパイア", "e1xCOsgWG0M"], "eve": ["廻廻奇譚", "1tk1pqwrOys"], "suda": ["シャルル", "TA5OFS_xX0c"], "kafu": ["過去を喰らう", "tMKrECxEpq8"], "ado": ["うっせぇわ", "Qp3b-RXtz4w"]};
+const T={a:'本人の発言',b:'記事・記述',p:'人のつながり',m:'クロコの見立て'},S={a:5,b:3,p:2,m:1};
+const $=i=>document.getElementById(i),I=Object.fromEntries(N.map(n=>[n[0],n])),LI=Object.fromEntries(L.map(l=>[l[0],l]));
+const out=id=>E.filter(e=>e[0]===id).length;
+// 年代の目盛り：組の多い1985〜2012年を広く取る
+const X=t=>{const s=[[1965,1980,46],[1980,1986,66],[1986,2012,92],[2012,2027,72]];let x=70;for(const [a,b,k] of s)x+=Math.max(0,Math.min(t,b)-a)*k;return x};
+const W=X(2027)+150,RH=29,HEAD=33;
+// 名前の大きさ＝影響を与えた本数
+const wid=(s,f)=>[...s].reduce((a,c)=>a+(c>'\u2fff'?1:/[A-Z]/.test(c)?.68:.54),0)*f;
+let yy=64;
+L.forEach(l=>{const rows=[];N.filter(n=>n[3]===l[0]).sort((a,b)=>a[2]-b[2]).forEach(n=>{n.f=Math.min(27,14.5+out(n[0])*1.1);n.w=wid(n[1],n.f)+22;n.x=X(n[2]);
+  let r=rows.findIndex(e=>e<n.x-16);if(r<0){r=rows.length;rows.push(0)}
+  const free=rows.map((e,i)=>e<n.x-16?i:-1).filter(i=>i>=0);r=free[0]??r;rows[r]=n.x+n.w;n.r=r});
+  l.y=yy;l.h=Math.max(2,rows.length)*RH;N.filter(n=>n[3]===l[0]).forEach(n=>n.y=yy+HEAD+n.r*RH+RH/2);yy+=HEAD+l.h+9});
+const H=yy+20,col=c=>`light-dark(${c},color-mix(in oklab,${c},#fff 22%))`;
+// 潮流の地の流れ：組が多い時期ほど広がる細い線
+const amb=l=>{const ns=N.filter(n=>n[3]===l[0]),s=Math.min(...ns.map(n=>n.x)),m=l.y+HEAD+l.h/2;let d='';
+ for(let i=0;i<9;i++){const p=[];for(let x=s;x<=W-30;x+=46){const g=Math.min(1,(x-s)/260),k=ns.reduce((t,n)=>t+Math.exp(-(((n.x-x)/210)**2)),0)/ns.length,a=(l.h/2+8)*g*(.3+Math.min(.75,k*1.5));p.push([x,m+(i/4-1)*a+Math.sin(x/170+i*.55+l.y)*7*g])}
+  d+='M'+p[0].map(v=>v.toFixed(1)).join(' ')+p.slice(1).map((v,j)=>{const q=p[j],h=(q[0]+v[0])/2;return `C${h} ${q[1].toFixed(1)} ${h} ${v[1].toFixed(1)} ${v[0]} ${v[1].toFixed(1)}`}).join('')}
+ return `<path d="${d}" style="stroke:${col(l[2])}" stroke-width="1" opacity=".34"/>`};
+// 影響の糸：根拠が強いほど本数が多い
+const strands=(e,k=1)=>{const a=I[e[0]],b=I[e[1]],c=S[e[2]],bk=b.x<a.x,x1=bk?a.x:Math.min(a.x+a.w,Math.max(a.x+8,b.x-60)),x2=b.x-6,dx=Math.max(46,Math.abs(x2-x1)*.52),r=[];
+ for(let i=0;i<c;i++){const o=i-(c-1)/2;r.push(`M${x1} ${(a.y+o*2.2).toFixed(1)}C${(x1+dx).toFixed(1)} ${(a.y+o*9*k).toFixed(1)} ${(x2-dx).toFixed(1)} ${(b.y+o*7*k).toFixed(1)} ${x2} ${(b.y+o*.8).toFixed(1)}`)}return r};
+const G=E.map((e,i)=>{const a=I[e[0]],b=I[e[1]];return `<linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="${a.x}" y1="0" x2="${b.x===a.x?a.x+1:b.x}" y2="0"><stop offset=".1" style="stop-color:${col(LI[a[3]][2])}"/><stop offset=".9" style="stop-color:${col(LI[b[3]][2])}"/></linearGradient>`}).join('');
+const GC=GN.map((_,i)=>N.filter(n=>(GT[n[0]]||[]).includes(i)).length),GW=GC.map(c=>Math.log(N.length/c));
+const near=id=>{const a=GT[id]||[],m=v=>Math.sqrt(v.reduce((t,i)=>t+GW[i]**2,0));if(!a.length)return[];return N.filter(n=>n[0]!==id).map(n=>{const b=GT[n[0]]||[],c=a.filter(i=>b.includes(i));return{n,c,s:c.length?c.reduce((t,i)=>t+GW[i]**2,0)/(m(a)*m(b))-Math.abs(n[2]-I[id][2])*.006:0}}).filter(v=>v.s>.42).sort((p,q)=>q.s-p.s).slice(0,8)};
+const cv=$('cv');cv.style.width=W+'px';cv.style.height=H+'px';
+cv.innerHTML=`<svg width="${W}" height="${H}" aria-hidden="true"><defs>${G}</defs><g id="amb" class="t0">${L.map(amb).join('')}</g><g id="e0" class="t0">${E.map((e,i)=>`<path d="${strands(e).join('')}" stroke="url(#g${i})" stroke-width="1" opacity=".62"/>`).join('')}</g><g id="ln"></g></svg>`+
+[1965,1970,1975,1980,1985,1990,1995,2000,2005,2010,2015,2020,2025].map(t=>`<div class="yr" style="left:${X(t)}px">${t}</div>`).join('')+
+L.map(l=>`<button class="lane" data-l="${l[0]}" style="--c:${col(l[2])};top:${l.y}px;left:20px">${l[1]}</button>`).join('')+
+N.map(n=>`<button class="n" id="n-${n[0]}" data-n="${n[0]}" style="--c:${col(LI[n[3]][2])};left:${n.x}px;top:${n.y}px;"><span>${n[1]}</span></button>`).join('');
+$('names').innerHTML=N.map(n=>`<option value="${n[1]}">`).join('');
+let z=1,sel=null,deep=false,small=matchMedia('(max-width:900px)').matches;const map=$('map');
+cv.insertAdjacentHTML('beforeend','<div class="band" id="band"></div>');cv.prepend($('band'));let ml=0;const stick=()=>{const l=(map.scrollLeft+(small?14:24)-ml)/z,t=map.scrollTop/z-(H*z<map.clientHeight-80?28/z:0);document.querySelectorAll('.lane').forEach(b=>b.style.left=l+'px');document.querySelectorAll('.yr').forEach(b=>b.style.top=t+'px');const d=$('band');d.style.cssText=`top:${t-10/z}px;width:${W}px;height:${34/z}px`};
+const names=()=>{const put=[];[...N].sort((a,b)=>out(b[0])-out(a[0])).forEach(n=>{const f=Math.max(13,Math.min(19,n.f*.72))/z,w=wid(n[1],f)+34,h=f*.62,b=$('n-'+n[0]),ok=z<.74&&!put.some(q=>n.x<q[1]&&n.x+w>q[0]&&Math.abs(n.y-q[2])<h+q[3]);if(ok)put.push([n.x,n.x+w,n.y,h]);b.classList.toggle('b',ok);b.style.fontSize=(ok?f:n.f).toFixed(1)+'px'})};
+const gut=()=>small?0:200,fitW=()=>(map.clientWidth-gut())/W;const zoom=(v,cx=map.clientWidth/2,cy=map.clientHeight/2)=>{const px=(map.scrollLeft+cx-ml)/z,py=(map.scrollTop+cy)/z;z=Math.min(2.6,Math.max(Math.min(.2,fitW()),v));ml=gut();cv.classList.toggle('tiny',small&&z<.3);document.querySelectorAll('.yr').forEach(b=>b.hidden=small&&z<.3&&+b.textContent%10>0);cv.style.transform=`scale(${z})`;cv.style.setProperty('--k',Math.max(1,1/z));cv.classList.toggle('far',z<.74);names();$('size').style.cssText=`width:${W*z}px;height:${H*z}px;margin-left:${ml}px;margin-top:${Math.max(0,(map.clientHeight-H*z)/2.5)}px`;map.scrollLeft=px*z-cx+ml;map.scrollTop=py*z-cy;stick()};
+const wiki=t=>`https://ja.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,'_'))}`;
+const src=e=>{let s='';if(e[5])s+=`<a href="${e[5].replace(/&/g,'&amp;')}">${e[4]?'元の記事':'出典の記事'}</a>`;if(e[4]){const t=e[4][0]==='@'?e[4].slice(1):(I[e[4]][5]||I[e[4]][1]);s+=`<a href="${wiki(t)}">ウィキペディア「${t}」</a>`}return s};
+const glyph=(k,c)=>{const n=S[k];let d='';for(let i=0;i<n;i++){const o=(i-(n-1)/2)*3.6;d+=`M1 ${11+o}C16 ${11+o} 28 ${11+o*.2} 43 ${11+o*.2}`}return `<svg viewBox="0 0 44 22" style="--c:${c}" aria-hidden="true"><path d="${d}"${k==='m'?' stroke-dasharray="1 4"':''}/></svg>`};
+const item=(e,o)=>`<div class="e">${glyph(e[2],col(LI[I[o][3]][2]))}<div><button data-n="${o}">${I[o][1]}</button><p>${e[3]}</p><span class="sub">${T[e[2]]}　</span>${src(e)}</div></div>`;
+const ord={a:0,b:1,p:2,m:3},yo=(e,id)=>I[e[0]===id?e[1]:e[0]][2],by=(p,q)=>ord[p[2]]-ord[q[2]]||yo(q,sel)-yo(p,sel);
+const lit=(e,w,o)=>{const i=E.indexOf(e);return strands(e,1.25).map((d,j)=>`<path d="${d}" stroke="url(#g${i})" stroke-width="${w}" opacity="${o}" ${e[2]==='m'?'stroke-dasharray="2 6"':`pathLength="1" class="r" style="animation-delay:${j*45}ms"`}/>`).join('')};
+const mark=(ids,s,gs=new Set())=>{cv.classList.add('on');document.querySelectorAll('.n').forEach(b=>{const i=b.dataset.n;b.classList.toggle('k',ids.has(i));b.classList.toggle('s',i===s);b.classList.toggle('g',gs.has(i)&&!ids.has(i))});document.querySelectorAll('.lane').forEach(b=>b.classList.remove('s'))};
+const song=(id,s)=>{const g=SG[id];if(!g)return'';const u=g[1]?`https://www.youtube.com/watch?v=${g[1]}`:`https://www.youtube.com/results?search_query=${s}%20${encodeURIComponent(g[0])}`;return `<a class="song" target="_blank" rel="noopener" href="${u}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" style="fill:currentColor"/></svg>${g[1]?'YouTubeで':'YouTubeで探す'}「${g[0]}」</a>`};
+const tg=l=>`<div class="tg">${l.map(i=>`<button data-g="${i}">${GN[i]}</button>`).join('')}</div>`;
+function sound(){sel=null;clear();$('side').innerHTML=`<h2>音のジャンルで見る</h2><p class="lead">誰に影響を受けたかとは別に、鳴っている音の種類で組を光らせます。</p>${tg(GN.map((_,i)=>i).sort((a,b)=>GC[b]-GC[a]))}<p class="sub">ウィキペディア日本語版の各記事にあるジャンル欄を集め、近い言葉を一つにそろえました。欄が無い組や粗い組は、私（クロコ）が補っています。どちらも人の判断が入るので、目安として見てください。</p>`;$('side').scrollTop=0}
+function genre(i){sel=null;const ns=N.filter(n=>(GT[n[0]]||[]).includes(i)).sort((a,b)=>a[2]-b[2]),h=new Set(ns.map(n=>n[0]));mark(h);$('ln').innerHTML=E.filter(e=>h.has(e[0])&&h.has(e[1])).map(e=>lit(e,1.5,1)).join('');
+ $('side').innerHTML=`<h2>${GN[i]}</h2><p class="lead">この音を持つ${ns.length}組。光っている糸は、この中での影響です。</p><p class="tg"><button data-snd>ほかのジャンル</button></p>${ns.map(n=>`<div class="e"><span class="sub">${n[2]}</span><div><button data-n="${n[0]}">${n[1]}</button><p>${n[4]}</p></div></div>`).join('')}`;$('side').scrollTop=0}
+function pick(id,move=true){sel=id;const n=I[id],up=E.filter(e=>e[1]===id).sort(by),dn=E.filter(e=>e[0]===id).sort(by),far=[],seen=new Set([id,...up.map(e=>e[0])]);
+ if(deep){let f=up.map(e=>e[0]);while(f.length){const g=E.filter(e=>f.includes(e[1])&&!far.includes(e)&&!up.includes(e));far.push(...g);f=[...new Set(g.map(e=>e[0]))].filter(i=>!seen.has(i));f.forEach(i=>seen.add(i))}}
+ const nr=near(id);mark(new Set([...seen,...dn.map(e=>e[1])]),id,new Set(nr.map(v=>v.n[0])));
+ $('ln').innerHTML=far.map(e=>lit(e,1.1,.55)).join('')+[...dn,...up].map(e=>lit(e,2,1)).join('');
+ const s=encodeURIComponent(n[1].split(/[／（]/)[0]),len=wid(n[1],1);
+ $('side').innerHTML=`<div class="top"><div><p class="sub">${n[2]}年ごろから<br>${LI[n[3]][1]}</p><p class="lead">${n[4]}</p>${song(id,s)}<p class="go"><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${s}">Spotifyで聴く</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${s}">ほかの曲</a></p>${deep?`<p class="sub">直接の相手も合わせて、源流まで${seen.size-1}組つながっています。</p>`:''}</div><h2 style="--fs:${Math.round(Math.min(60,Math.max(27,405/len/1.05)))}px">${n[1]}</h2></div>`+
+ `<h3>影響を受けた ${up.length}組</h3>${up.map(e=>item(e,e[0])).join('')||'<p class="sub">この地図の中では、根拠のある線をまだ見つけていません。</p>'}<h3>影響を与えた ${dn.length}組</h3>${dn.map(e=>item(e,e[1])).join('')||'<p class="sub">この地図の中では、まだ線がありません。</p>'}${(GT[id]||[]).length?`<h3>音のジャンル</h3>${tg(GT[id])}`:''}${nr.length?`<h3>音が近い組</h3><p class="sub">影響の証言ではなく、ジャンルの重なりと年代の近さで選んだものです。地図では白抜きの点で出ます。</p>${nr.map(v=>`<div class="e"><span class="sub">${v.n[2]}</span><div><button data-n="${v.n[0]}">${v.n[1]}</button><p>${v.c.map(i=>GN[i]).join('、')}</p></div></div>`).join('')}`:''}`;
+ $('side').scrollTop=0;if(move)center(n)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const center=(n,b=calm?'auto':'smooth')=>map.scrollTo({left:n.x*z-map.clientWidth*.6,top:n.y*z-map.clientHeight*.5,behavior:b});
+function lane(id){sel=null;const l=LI[id],ns=N.filter(n=>n[3]===id).sort((a,b)=>a[2]-b[2]);mark(new Set(ns.map(n=>n[0])));$('ln').innerHTML=E.filter(e=>I[e[0]][3]===id&&I[e[1]][3]===id).map(e=>lit(e,1.5,1)).join('');document.querySelector(`[data-l=${id}]`).classList.add('s');
+ $('side').innerHTML=`<h2>${l[1]}</h2><p class="lead">${l[4]}</p><h3>この流れの${ns.length}組</h3>${ns.map(n=>`<div class="e"><span class="sub">${n[2]}</span><div><button data-n="${n[0]}">${n[1]}</button><p>${n[4]}</p></div></div>`).join('')}`;$('side').scrollTop=0}
+const clear=()=>{cv.classList.remove('on');$('ln').innerHTML='';document.querySelectorAll('.n').forEach(b=>b.classList.remove('k','s','g'));document.querySelectorAll('.lane').forEach(b=>b.classList.remove('s'))};
+function guide(){sel=null;clear();
+ $('side').innerHTML=`<h2>糸の一本ずつが、<br>誰かの影響。</h2><p class="lead">左から右へ時間が流れます。名前を押すと、左から入る糸が影響を受けた相手、右へ出る糸が影響を与えた相手です。</p><p>名前が大きいほど、この地図の中で多くの組に影響を与えています。潮流の名前を押すと、その流れの解説が出ます。マウスのホイールで拡大と縮小、つかんで動かすと移動です。縮小で隠れた名前は、拡大すると出てきます。</p>
+ <h3>糸の本数は、根拠の強さ</h3>${[['a','本人が語ったと出典に書かれているもの'],['b','評論や百科の記述'],['p','同じメンバー、制作、共演'],['m','証言は見つからないが、音の作りや場の流れがつながると見たもの']].map(([k,t])=>`<div class="e">${glyph(k,'var(--ink)')}<div><b>${T[k]}</b><p>${t}</p></div></div>`).join('')}
+ <p class="sub">${N.length}組、${E.length}本の影響を載せています。多くはウィキペディア日本語版の記述がもとで、脚注の元記事はすべては読めていません。年はおおよそで、潮流の分類と代表曲の選び方は編集上の判断です。</p><h3>ここから見る</h3>${['histan','bluehearts','sakanaction','giddra','southern','aimyon','deadend'].map(i=>`<div class="e"><span class="sub">${I[i][2]}</span><div><button data-n="${i}">${I[i][1]}</button><p>${I[i][4]}</p></div></div>`).join('')}`;$('side').scrollTop=0}
+let mv=0,g=null;document.addEventListener('click',ev=>{if(mv>6&&map.contains(ev.target)){mv=0;return}const a=ev.target.closest('[data-n]'),l=ev.target.closest('[data-l]'),g=ev.target.closest('[data-g]');if(ev.target.closest('[data-snd]'))sound();else if(g)genre(+g.dataset.g);else if(a){const m=map.contains(a);if(z<.76){const n=I[a.dataset.n];if(m)zoom(.8,n.x*z-map.scrollLeft+ml,n.y*z-map.scrollTop);else zoom(.8)}pick(a.dataset.n,!m)}else if(l)lane(l.dataset.l);else if(map.contains(ev.target))guide()});
+map.addEventListener('pointerdown',e=>{mv=0;if(e.pointerType==='mouse'&&e.button===0)g=[e.clientX,e.clientY,map.scrollLeft,map.scrollTop]});
+addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g[0],dy=e.clientY-g[1];mv=Math.max(mv,Math.abs(dx)+Math.abs(dy));if(mv>6){map.classList.add('drag');map.scrollLeft=g[2]-dx;map.scrollTop=g[3]-dy}});
+addEventListener('pointerup',()=>{g=null;map.classList.remove('drag')});
+map.addEventListener('scroll',stick,{passive:true});
+let wq=0,wa=0,wx=0,wy=0;
+map.addEventListener('wheel',e=>{e.preventDefault();const u=e.deltaMode===1?33:e.deltaMode===2?400:1;if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){map.scrollLeft+=(e.deltaX||e.deltaY)*u;return}
+ const r=map.getBoundingClientRect();wa+=Math.max(-240,Math.min(240,e.deltaY*u*(e.ctrlKey?4:1)));wx=e.clientX-r.left;wy=e.clientY-r.top;wq||=requestAnimationFrame(()=>{wq=0;zoom(z*Math.exp(-wa*.0016),wx,wy);wa=0})},{passive:false});
+$('in').onclick=()=>zoom(z*1.25);$('out').onclick=()=>zoom(z/1.25);$('all').onclick=()=>{zoom(Math.min(fitW(),map.clientHeight/H));map.scrollTo(0,0)};$('how').onclick=guide;$('snd').onclick=sound;
+$('deep').onclick=()=>{deep=!deep;$('deep').setAttribute('aria-pressed',deep);pick(sel||'sakanaction',false)};
+const go=n=>{if(z<.76)zoom(.8);pick(n[0])};
+$('q').oninput=()=>{const v=$('q').value.trim().toLowerCase(),n=v&&N.find(n=>n[1].toLowerCase()===v);if(n)go(n)};
+$('q').onkeydown=e=>{if(e.key!=='Enter')return;const v=$('q').value.trim().toLowerCase(),n=v&&N.find(n=>(n[1]+(n[5]||'')+n[4]).toLowerCase().includes(v));if(n)go(n)};
+addEventListener('keydown',e=>{if(e.key==='Escape')guide()});
+addEventListener('resize',()=>{small=matchMedia('(max-width:900px)').matches;zoom(z)});
+zoom(small?.55:Math.max(.5,(map.clientHeight-14)/H));guide();center({x:X(1998),y:I.histan.y},'auto');
+window.__chk=()=>({n:N.length,e:E.length,W,H,z,bad:E.filter(e=>!I[e[0]]||!I[e[1]]||(e[4]&&e[4][0]!=='@'&&!I[e[4]])).map(e=>e[0]+'>'+e[1]),iso:N.filter(n=>!E.some(e=>e[0]===n[0]||e[1]===n[0])).map(n=>n[1]),types:E.reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{}),under:N.map(n=>[n[1],Math.round($('n-'+n[0]).offsetWidth-n.w)]).filter(v=>v[1]>14)});
+}</script></body></html>
